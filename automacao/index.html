@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- quiz v4 -->
+<!-- quiz v5 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quiz do Zaac · O que dá para automatizar no seu negócio?</title>
-<meta name="description" content="7 perguntinhas rápidas com o robô Zaac e você descobre o que dá para automatizar no seu negócio. Leva cerca de 1 minuto.">
+<meta name="description" content="5 toques com o robô Zaac e você descobre o que dá para automatizar no seu negócio. Leva menos de 1 minuto.">
 <meta property="og:title" content="O que dá para automatizar no seu negócio?">
-<meta property="og:description" content="Responda 7 perguntinhas com o robô Zaac. Leva cerca de 1 minuto.">
+<meta property="og:description" content="5 toques com o robô Zaac. Leva menos de 1 minuto.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#090c11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,15 @@ textarea.campo{resize:none;min-height:130px;line-height:1.45;font-size:1.02rem}
 .atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{padding:8px 12px;border-radius:99px;border:1px solid var(--linha);background:var(--chapa-2);font-size:.9rem;cursor:pointer}
 .chip:active{transform:scale(.95)}
-.acoes{margin-top:auto;padding-top:22px}
+.acoes{margin-top:auto;padding-top:22px;position:sticky;bottom:0;z-index:5;padding-bottom:calc(6px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(9,12,17,0),var(--tinta) 38%)}
+.rotulo{display:block;font-weight:600;color:var(--nevoa);font-size:.92rem;margin-top:16px}
+.rotulo + .campo{margin-top:6px}
+.campo.erro{border-color:#ff6b6b}
+body.compacto .robo{width:72px}
+body.compacto .balao{padding:10px 14px;min-height:0;font-size:.95rem;margin-top:6px}
+body.compacto .tela{margin-top:12px}
+@media(max-height:700px){.robo{width:96px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border:0;border-radius:16px;cursor:pointer;
   font-family:var(--f-maquina);font-weight:700;font-size:1.12rem;letter-spacing:.01em;background:var(--humano);color:#2a1503;
   box-shadow:0 8px 24px rgba(255,171,82,.25);transition:transform .12s,opacity .2s,filter .2s;text-decoration:none}
@@ -151,6 +159,7 @@ textarea.campo{resize:none;min-height:130px;line-height:1.45;font-size:1.02rem}
 "use strict";
 /* ====== CONFIGURAÇÃO ====== */
 const WHATSAPP="5517997343205"; /* 55 + DDD + número, só dígitos */
+const LEAD_URL="https://zaacml.adrianonovais.com.br/api/leads/quiz"; /* recebe o lead e avisa no Telegram do Adriano */
 
 /* ====== robô Zaac (mesmo desenho do site) ====== */
 function svgRosto(){
@@ -225,7 +234,14 @@ const qs=new URLSearchParams(location.search);
 const origem=[qs.get("utm_source"),qs.get("utm_campaign"),qs.get("utm_content")].filter(Boolean).join(" / ");
 
 /* ====== respostas ====== */
-const R={nome:"",regiao:"",negocio:"",tempo:[],horas:"",sistema:"",agora:"",descricao:""};
+const R={nome:"",whatsapp:"",negocio:"",tempo:[],horas:"",sistema:"",agora:"",descricao:""};
+const LEAD_ID=(Date.now().toString(36)+Math.random().toString(36).slice(2,7)).toUpperCase();
+let hp="";
+function enviarLead(etapa){
+  if(hp)return;
+  const dados={id:LEAD_ID,etapa,nome:R.nome,whatsapp:R.whatsapp,negocio:R.negocio,tempo:R.tempo,horas:R.horas,sistema:R.sistema,agora:R.agora,descricao:R.descricao,origem,pagina:location.href};
+  try{fetch(LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados),keepalive:true,mode:"cors"}).catch(()=>{})}catch(e){}
+}
 
 /* ====== as telas ====== */
 const NEGOCIOS=[
@@ -262,18 +278,17 @@ const AGORA=[
 
 const TELAS=[
   {id:"intro",p:0,fala:"Oi! Eu sou o <b>Zaac</b> 🤖, o robô do Adriano.",render:intro},
-  {id:"nome",p:1,fala:"Primeiro o básico: como posso te chamar?",render:nome},
-  {id:"regiao",p:2,fala:()=>`Prazer, <b>${esc(R.nome)}</b>! Já guardei seu nome aqui no meu HD. 💾`,render:regiao},
-  {id:"negocio",p:3,fala:()=>R.regiao?`${esc(R.regiao)}? Ótimo! Agora me conta...`:"Agora me conta...",render:negocio},
-  {id:"tempo",p:4,fala:()=>(NEGOCIOS.find(n=>n.v===R.negocio)||{}).r||"Anotado!",render:tempo},
-  {id:"horas",p:5,fala:()=>R.tempo.length>2?"Nossa, tudo isso? Você precisa de um robô pra ontem! 😅":"Isso dá pra automatizar, viu? Agora me diz...",render:horas},
-  {id:"sistema",p:6,fala:()=>(HORAS.find(x=>x.v===R.horas)||{}).r||"Anotado!",render:sistema},
-  {id:"agora",p:7,fala:"Anotado! Última pergunta, prometo: 🤞",render:agora},
-  {id:"descricao",p:8,fala:()=>(AGORA.find(a=>a.v===R.agora)||{}).r||"Anotado!",render:descricao},
-  {id:"fim",p:9,fala:()=>R.descricao?"Anotei tudinho! O Adriano vai adorar ler isso. 📝":"Prontinho! Missão cumprida. 🤖✅",render:fim}
+  {id:"negocio",p:1,fala:"Bora! Primeira, rapidinho:",render:negocio},
+  {id:"tempo",p:2,fala:()=>(NEGOCIOS.find(n=>n.v===R.negocio)||{}).r||"Anotado!",render:tempo},
+  {id:"horas",p:3,fala:()=>R.tempo.length>2?"Nossa, tudo isso? Você precisa de um robô pra ontem! 😅":"Isso dá pra automatizar, viu? Agora me diz...",render:horas},
+  {id:"sistema",p:4,fala:()=>(HORAS.find(x=>x.v===R.horas)||{}).r||"Anotado!",render:sistema},
+  {id:"agora",p:5,fala:"Anotado! Última pergunta, prometo: 🤞",render:agora},
+  {id:"contato",p:6,fala:()=>(AGORA.find(a=>a.v===R.agora)||{}).r||"Anotado!",render:contato},
+  {id:"descricao",p:7,fala:()=>`Valeu, <b>${esc(R.nome.split(" ")[0])}</b>! Já avisei o Adriano. 📲`,render:descricao},
+  {id:"fim",p:8,fala:()=>R.descricao?"Anotei tudinho! O Adriano vai adorar ler isso. 📝":"Prontinho! Missão cumprida. 🤖✅",render:fim}
 ];
 let atual=0;const historico=[];
-const TOTAL=9;
+const TOTAL=8;
 
 function vai(i,semHistorico){
   const t=TELAS[i],tela=$("tela");
@@ -282,11 +297,14 @@ function vai(i,semHistorico){
   $("progresso").style.width=(t.p/TOTAL*100)+"%";
   $("voltar").hidden=!historico.length||t.id==="intro";
   feliz(t.id==="fim"||t.id==="intro");
+  document.body.classList.toggle("compacto",["tempo","contato","descricao","fim"].includes(t.id));
   fala(typeof t.fala==="function"?t.fala():t.fala);
   tela.className="tela entra-tela";tela.innerHTML="";
   t.render(tela);
+  if(window.fbq&&!vai.vistas[t.id]){vai.vistas[t.id]=1;fbq("trackCustom","QuizEtapa",{etapa:t.p+" - "+t.id})}
   void tela.offsetWidth;
 }
+vai.vistas={};
 function trocar(i){const tela=$("tela");tela.classList.add("sai");setTimeout(()=>vai(i),calmo?0:200)}
 $("voltar").addEventListener("click",()=>{if(historico.length){vai(historico.pop(),true);anima("balanca")}});
 
@@ -302,7 +320,7 @@ function opcao(o,idx,multi){
 
 function intro(tela){
   tela.appendChild(h(`<h1 class="pergunta">O que dá para automatizar no seu negócio?</h1>`));
-  tela.appendChild(h(`<ul class="intro-lista"><li>7 perguntinhas rápidas</li><li>Cerca de 1 minuto</li><li>No fim você fala direto com o Adriano no WhatsApp</li></ul>`));
+  tela.appendChild(h(`<ul class="intro-lista"><li>5 perguntas de um toque</li><li>Menos de 1 minuto</li><li>O Adriano te chama no WhatsApp com as ideias</li></ul>`));
   acoes(tela,"Bora! 🚀",()=>{anima("pula");trocar(1)},true);
 }
 
@@ -320,14 +338,11 @@ function campoTexto(tela,{pergunta,dica,ph,chave,atalhos,auto,proxima}){
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ok()}});
   setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},calmo?0:450);
 }
-function nome(tela){campoTexto(tela,{pergunta:"Qual é o seu nome?",ph:"Ex.: Maria",chave:"nome",auto:"given-name",proxima:2})}
-function regiao(tela){campoTexto(tela,{pergunta:"De qual cidade você fala?",dica:"Pode ser só a cidade e o estado.",ph:"Ex.: Votuporanga - SP",chave:"regiao",auto:"address-level2",proxima:3})}
-
 function negocio(tela){
   tela.appendChild(h(`<h1 class="pergunta">Qual é o tipo do seu negócio?</h1>`));
   const box=h('<div class="opcoes"></div>');
   NEGOCIOS.forEach((o,i)=>{const b=opcao(o,i);if(R.negocio===o.v)b.classList.add("on");
-    b.addEventListener("click",()=>{R.negocio=o.v;box.querySelectorAll(".op").forEach(x=>x.classList.remove("on"));b.classList.add("on");anima("pula");setTimeout(()=>trocar(4),calmo?0:280)});box.appendChild(b)});
+    b.addEventListener("click",()=>{R.negocio=o.v;box.querySelectorAll(".op").forEach(x=>x.classList.remove("on"));b.classList.add("on");anima("pula");setTimeout(()=>trocar(2),calmo?0:280)});box.appendChild(b)});
   tela.appendChild(box);
 }
 function tempo(tela){
@@ -340,7 +355,7 @@ function tempo(tela){
       if(k>=0){R.tempo.splice(k,1);b.classList.remove("on")}else{R.tempo.push(o.v);b.classList.add("on");anima("balanca");fala(sorteia(reacoes),250)}
       btn.disabled=!R.tempo.length});box.appendChild(b)});
   tela.appendChild(box);
-  btn=acoes(tela,"Próximo →",()=>{if(!R.tempo.length)return;anima("pula");trocar(5)},!!R.tempo.length);
+  btn=acoes(tela,"Próximo →",()=>{if(!R.tempo.length)return;anima("pula");trocar(3)},!!R.tempo.length);
 }
 function escolha(tela,pergunta,lista,chave,proxima,dica){
   tela.appendChild(h(`<h1 class="pergunta">${pergunta}</h1>`));
@@ -350,17 +365,51 @@ function escolha(tela,pergunta,lista,chave,proxima,dica){
     b.addEventListener("click",()=>{R[chave]=o.v;box.querySelectorAll(".op").forEach(x=>x.classList.remove("on"));b.classList.add("on");anima("pula");setTimeout(()=>trocar(proxima),calmo?0:280)});box.appendChild(b)});
   tela.appendChild(box);
 }
-function horas(tela){escolha(tela,"Quanto tempo por dia você perde com isso?",HORAS,"horas",6,"Seja sincero. O robô não julga. 🤖")}
-function sistema(tela){escolha(tela,"Você já usa algum sistema hoje?",SISTEMAS,"sistema",7)}
+function horas(tela){escolha(tela,"Quanto tempo por dia você perde com isso?",HORAS,"horas",4,"Seja sincero. O robô não julga. 🤖")}
+function sistema(tela){escolha(tela,"Você já usa algum sistema hoje?",SISTEMAS,"sistema",5)}
 function agora(tela){
   tela.appendChild(h(`<h1 class="pergunta">Você quer automatizar isso agora?</h1>`));
   const box=h('<div class="opcoes"></div>');
   AGORA.forEach((o,i)=>{const b=opcao(o,i);if(R.agora===o.v)b.classList.add("on");
-    b.addEventListener("click",()=>{R.agora=o.v;box.querySelectorAll(".op").forEach(x=>x.classList.remove("on"));b.classList.add("on");anima("pula");setTimeout(()=>trocar(8),calmo?0:280)});box.appendChild(b)});
+    b.addEventListener("click",()=>{R.agora=o.v;box.querySelectorAll(".op").forEach(x=>x.classList.remove("on"));b.classList.add("on");anima("pula");setTimeout(()=>trocar(6),calmo?0:280)});box.appendChild(b)});
   tela.appendChild(box);
 }
+function soDigitos(v){let d=String(v).replace(/\D/g,"");if(d.length>11&&d.startsWith("55"))d=d.slice(2);if(d.length>11&&d.startsWith("0"))d=d.slice(1);return d}
+function formata(d){if(d.length<3)return d;const ddd=d.slice(0,2),r=d.slice(2);if(r.length<=4)return`(${ddd}) ${r}`;const corte=r.length>8?5:4;return`(${ddd}) ${r.slice(0,corte)}-${r.slice(corte,corte+4)}`}
+function contato(tela){
+  tela.appendChild(h(`<h1 class="pergunta">Pra onde o Adriano manda as ideias?</h1>`));
+  tela.appendChild(h(`<p class="dica">Ele te chama no WhatsApp. Sem spam, prometo. 🤖</p>`));
+  const f=h(`<form autocomplete="on" novalidate>
+    <label class="rotulo" for="q-nome">Seu nome</label>
+    <input class="campo" id="q-nome" name="name" type="text" maxlength="60" placeholder="Ex.: Maria Souza" autocomplete="name" autocapitalize="words" enterkeyhint="next">
+    <label class="rotulo" for="q-whats">Seu WhatsApp (com DDD)</label>
+    <input class="campo" id="q-whats" name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="(17) 99999-9999" autocomplete="tel" enterkeyhint="send">
+    <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="dica" style="margin-top:8px;font-size:.85rem">Dica: toque no campo e o celular sugere seu nome e número salvos.</p>
+  </form>`);
+  tela.appendChild(f);
+  const n=f.querySelector("#q-nome"),w=f.querySelector("#q-whats"),pot=f.querySelector(".hp");
+  n.value=R.nome;w.value=R.whatsapp?formata(R.whatsapp):"";
+  const valido=()=>n.value.trim().length>=2&&[10,11].includes(soDigitos(w.value).length);
+  const a=h(`<div class="acoes"><button class="btn" type="button">Enviar e ver o resultado →</button><p class="nota">Seus dados ficam só com o Adriano.</p></div>`);
+  const btn=a.querySelector(".btn");btn.disabled=!valido();
+  const atualiza=()=>{btn.disabled=!valido();w.classList.remove("erro")};
+  n.addEventListener("input",atualiza);
+  w.addEventListener("input",()=>{const d=soDigitos(w.value);if(d.length>=10||w.value.length<w.dataset.ult)w.value=formata(d);w.dataset.ult=w.value.length;atualiza()});
+  w.addEventListener("blur",()=>{const d=soDigitos(w.value);if(d)w.value=formata(d);if(d&&![10,11].includes(d.length))w.classList.add("erro")});
+  const ok=()=>{if(!valido()){w.classList.add("erro");return}
+    hp=pot.value;R.nome=n.value.trim();R.whatsapp=soDigitos(w.value);
+    enviarLead("contato");
+    if(window.fbq&&!contato.contou){contato.contou=1;fbq("track","Lead",{content_name:"Automacao - quiz",content_category:R.negocio})}
+    anima("pula");trocar(7)};
+  btn.addEventListener("click",ok);
+  f.addEventListener("submit",e=>{e.preventDefault();ok()});
+  n.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();w.focus()}});
+  w.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ok()}});
+  tela.appendChild(a);
+}
 function descricao(tela){
-  tela.appendChild(h(`<h1 class="pergunta">Quer contar um pouco do que gostaria de automatizar?</h1>`));
+  tela.appendChild(h(`<h1 class="pergunta">Quer adiantar o que gostaria de automatizar?</h1>`));
   tela.appendChild(h(`<p class="dica">É opcional. Se preferir, é só pular. 😉</p>`));
   const t=h(`<textarea class="campo" maxlength="400" placeholder="Ex.: queria que as mensagens de orçamento fossem respondidas sozinhas..."></textarea>`);
   t.value=R.descricao;tela.appendChild(t);
@@ -368,15 +417,14 @@ function descricao(tela){
   const a=h(`<div class="acoes"><button class="btn" type="button">Próximo →</button><button class="pular" type="button">Pular esta pergunta</button></div>`);
   const btn=a.querySelector(".btn");btn.disabled=!t.value.trim();
   t.addEventListener("input",()=>{cont.textContent=t.value.length+"/400";btn.disabled=!t.value.trim()});
-  btn.addEventListener("click",()=>{R.descricao=t.value.trim();if(!R.descricao)return;anima("pula");trocar(9)});
-  a.querySelector(".pular").addEventListener("click",()=>{R.descricao="";anima("balanca");trocar(9)});
+  btn.addEventListener("click",()=>{R.descricao=t.value.trim();if(!R.descricao)return;enviarLead("descricao");anima("pula");trocar(8)});
+  a.querySelector(".pular").addEventListener("click",()=>{R.descricao="";anima("balanca");trocar(8)});
   tela.appendChild(a);
 }
 
 function mensagem(){
   let m=`Oi, Adriano! Fiz o quiz do Zaac 🤖\n\n`+
     `• Nome: ${R.nome}\n`+
-    `• Cidade: ${R.regiao}\n`+
     `• Negócio: ${R.negocio}\n`+
     `• O que mais toma meu tempo: ${R.tempo.join(", ")}\n`+
     `• Tempo perdido por dia: ${R.horas}\n`+
@@ -390,15 +438,15 @@ function fim(tela){
   confete();
   if(window.fbq&&!fim.contou){fim.contou=1;fbq("trackCustom","QuizCompleto",{negocio:R.negocio,agora:R.agora})}
   const primeiro=R.nome.split(" ")[0];
-  tela.appendChild(h(`<h1 class="pergunta">Pronto, ${esc(primeiro)}! Agora é com o Adriano. 🤝</h1>`));
-  tela.appendChild(h(`<p class="dica">Toque no botão e suas respostas já vão escritas no WhatsApp. É só enviar.</p>`));
+  tela.appendChild(h(`<h1 class="pergunta">Pronto, ${esc(primeiro)}! O Adriano já recebeu. 🤝</h1>`));
+  tela.appendChild(h(`<p class="dica">Ele vai te chamar no WhatsApp <b>${esc(formata(R.whatsapp))}</b>. Se quiser adiantar, toque no botão: suas respostas já vão escritas.</p>`));
   const r=h('<div class="resumo"></div>');
-  [["Cidade",R.regiao],["Negócio",R.negocio],["Toma tempo",R.tempo.join(", ")],["Por dia",R.horas],["Sistema hoje",R.sistema],["Automatizar",R.agora]].concat(R.descricao?[["Quer automatizar",R.descricao]]:[]).forEach(([k,v])=>r.appendChild(h(`<div><span>${k}</span><b>${esc(v)}</b></div>`)));
+  [["Negócio",R.negocio],["Toma tempo",R.tempo.join(", ")],["Por dia",R.horas],["Sistema hoje",R.sistema],["Automatizar",R.agora]].concat(R.descricao?[["Quer automatizar",R.descricao]]:[]).forEach(([k,v])=>r.appendChild(h(`<div><span>${k}</span><b>${esc(v)}</b></div>`)));
   tela.appendChild(r);
-  const a=h(`<div class="acoes"><a class="btn whats" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>Falar com o Adriano</a><p class="nota">Sem compromisso.</p></div>`);
+  const a=h(`<div class="acoes"><a class="btn whats" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>Falar agora com o Adriano</a><p class="nota">Opcional · sem compromisso.</p></div>`);
   const link=a.querySelector("a");
   link.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(mensagem());
-  link.addEventListener("click",()=>{if(window.fbq)fbq("track","Lead",{content_name:"Automacao - quiz",content_category:R.negocio})});
+  link.addEventListener("click",()=>{if(window.fbq)fbq("track","Contact",{content_name:"Automacao - quiz"})});
   tela.appendChild(a);
   anima("pula");
 }
