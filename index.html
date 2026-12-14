@@ -3,76 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!--HEAD-->
-<title>Adriano Novais</title>
-<meta name="description" content="Tudo que se repete no seu negócio, um robô faz: atendimento no WhatsApp, agenda, cobrança e controle no automático. Automação com IA para pequenos negócios.">
-<meta property="og:title" content="Adriano Novais | Tudo que se repete no seu negócio, um robô faz.">
-<meta property="og:description" content="Conheça o Zaac, o robô que atende, agenda, cobra e organiza enquanto você cuida dos clientes.">
+<title>Adriano Novais | IA para empresas venderem mais e gastarem menos</title>
+<meta name="claude:search" content="Site pessoal de apresentação de serviços de automação com inteligência artificial para empresas. O visitante vê problemas comuns, quatro serviços, um quadro de antes e depois, cenas animadas com bonecos, projetos, um perfil profissional e um formulário que abre o WhatsApp. Visual limpo em azul-marinho, verde e amarelo de segurança, como uma landing page de consultor.">
+<meta name="description" content="Uso Inteligência Artificial para sua empresa vender mais, gastar menos e parar de perder tempo: atendimento com IA, automação de processos, sistemas sob medida e IA para Segurança do Trabalho.">
+<meta property="og:title" content="Adriano Novais | IA aplicada a empresas">
+<meta property="og:description" content="Atendimento com IA, automação de processos, sistemas sob medida e IA para Segurança do Trabalho. Diagnóstico grátis.">
 <meta property="og:url" content="https://www.adrianonovais.com.br">
-<meta name="theme-color" content="#090c11">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<meta property="og:image" content="https://www.adrianonovais.com.br/foto-adriano.jpg">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-/* ===== KIT ZAAC · identidade "robô de serviço" =====
-   Um robô só, o Zaac. Fundo azul-aço escuro, ciano para o que é máquina,
-   âmbar só para o que pede ação. Pouco movimento: quem se mexe é o robô. */
 :root{
-  color-scheme:dark;
-  --tinta:#090c11;          /* fundo da página */
-  --chapa:#111820;          /* superfícies */
-  --chapa-2:#18212c;
-  --linha:#293543;          /* bordas */
-  --papel:#eef4f6;          /* texto principal */
-  --nevoa:#9aa8b5;          /* texto secundário */
-  --humano:#ffab52;         /* âmbar: ação e destaque */
-  --humano-claro:#ffd9a8;
-  --humano-fundo:#0d131a;
-  --maquina:#3fe6d4;        /* ciano: o robô */
-  --maquina-fundo:#0d131a;
-  --whats:#25d366;
-  --erro:#ff7a7a;
-  --f-maquina:'Chakra Petch','Trebuchet MS','Segoe UI',sans-serif;
-  --f-humano:var(--f-maquina);
-  --f-texto:'Figtree','Segoe UI',system-ui,sans-serif;
-  --chanfro:14px;
+  --marinho:#0b1f3a;
+  --marinho-2:#13305a;
+  --verde:#13a05a;
+  --verde-escuro:#0c7a43;
+  --amarelo:#ffc61a;
+  --fundo:#f5f7fa;
+  --branco:#ffffff;
+  --texto:#16233a;
+  --cinza:#5b6778;
+  --linha:#e2e7ee;
+  --zap:#25d366;
+  --raio:14px;
+  --f:'Figtree','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--f-texto);font-size:17px;line-height:1.6;color:var(--papel);background:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--f);font-size:17px;line-height:1.6;color:var(--texto);background:var(--branco);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-img{max-width:100%}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--maquina);outline-offset:3px}
-.wrap{width:min(1140px,100%);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.wrap{width:min(1120px,100%);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+section{padding:88px 0}
+h1,h2,h3{line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;color:var(--marinho)}
+h3{font-size:1.15rem;font-weight:700;color:var(--marinho)}
+.rotulo{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-escuro);margin-bottom:12px}
+.sub{color:var(--cinza);font-size:1.08rem;max-width:62ch;margin-top:14px}
+.cab{margin-bottom:44px}
+.cab.centro{text-align:center}.cab.centro .sub{margin-inline:auto}
 
-/* tipografia */
-.h-humano{font-family:var(--f-maquina);font-weight:700;color:var(--papel);line-height:1.08;text-wrap:balance}
-.h-maquina{font-family:var(--f-maquina);font-weight:700;color:var(--maquina);letter-spacing:.01em;line-height:1.08;text-wrap:balance}
-h2{font-family:var(--f-maquina);font-weight:700;font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.12;letter-spacing:.005em;text-wrap:balance}
-h2 em{font-style:normal;color:var(--maquina)}
-h3{font-family:var(--f-maquina);font-weight:600;font-size:1.08rem;line-height:1.25}
-.sub{color:var(--nevoa);max-width:62ch}
-.rotulo{font-family:var(--f-maquina);font-weight:600;font-size:.86rem;letter-spacing:.04em;color:var(--nevoa)}
-.rotulo.q{color:var(--maquina)}
-.rotulo.f{color:var(--maquina)}
+/* faixa de segurança */
+.faixa{height:8px;background:repeating-linear-gradient(-45deg,var(--amarelo) 0 14px,var(--marinho) 14px 28px)}
 
 /* botões */
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--f-maquina);font-weight:600;font-size:.98rem;line-height:1.2;padding:13px 22px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s,background .15s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.bt:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.bt:active{transform:translateY(0)}
-.bt svg{width:18px;height:18px;flex:none}
-.bt-q{background:var(--humano);color:#2a1208}
-.bt-f{background:var(--maquina);color:#04201c}
-.bt-w{background:var(--whats);color:#052e14}
-.bt-l{background:var(--chapa-2);color:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha)}
-.bt-l:hover{box-shadow:inset 0 0 0 1.5px var(--maquina)}
-.bt[disabled]{opacity:.55;cursor:default;transform:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:1rem;line-height:1.2;padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.bt:hover{transform:translateY(-2px)}
+.bt svg{width:20px;height:20px;flex:none}
+.bt-zap{background:var(--zap);color:#062b14;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+.bt-zap:hover{box-shadow:0 10px 24px rgba(37,211,102,.38)}
+.bt-linha{background:transparent;color:var(--marinho);box-shadow:inset 0 0 0 2px var(--linha)}
+.bt-linha:hover{box-shadow:inset 0 0 0 2px var(--marinho)}
+.bt-claro{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+.bt-claro:hover{box-shadow:inset 0 0 0 2px #fff}
+.bt-marinho{background:var(--marinho);color:#fff}
+.bt-marinho:hover{background:var(--marinho-2)}
 
-/* placa chanfrada */
-.placa{position:relative;background:var(--linha);clip-path:polygon(0 0,calc(100% - var(--chanfro)) 0,100% var(--chanfro),100% 100%,var(--chanfro) 100%,0 calc(100% - var(--chanfro)))}
-.placa::before{content:"";position:absolute;inset:1px;background:var(--chapa);clip-path:polygon(0 0,calc(100% - var(--chanfro)) 0,100% var(--chanfro),100% 100%,var(--chanfro) 100%,0 calc(100% - var(--chanfro)))}
-.placa>*{position:relative}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--marinho);font-size:1.08rem}
+.marca i{width:34px;height:34px;border-radius:9px;background:var(--marinho);color:var(--amarelo);display:grid;place-items:center;font-style:normal;font-size:.9rem;font-weight:800}
+.marca span{font-size:1.2rem;line-height:1.15}
+.marca small{display:block;font-size:.72rem;font-weight:600;color:var(--cinza);letter-spacing:.02em}
+.topo nav{display:flex;gap:26px}
+.topo nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--cinza)}
+.topo nav a:hover{color:var(--marinho)}
+@media(max-width:880px){.topo nav{display:none}}
 
+/* hero */
+.hero{background:var(--marinho);color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(19,160,90,.28),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero .rotulo{color:var(--amarelo)}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--amarelo)}
+.hero .sub{color:#c7d3e4;font-size:1.15rem}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .selos{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:30px;color:#c7d3e4;font-size:.92rem;font-weight:500;list-style:none}
+.hero .selos li{display:flex;align-items:center;gap:8px}
+.hero .selos li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde)}
+.painel{background:#fff;color:var(--texto);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.painel-t{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.painel-t b{white-space:nowrap;color:var(--verde-escuro);display:flex;align-items:center;gap:6px}
+.painel-t b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);animation:pisca 1.6s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.feito{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}
+.feito .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#e8f6ee;color:var(--verde-escuro)}
+.feito .ic svg{width:20px;height:20px}
+.feito p{font-weight:600;font-size:.95rem;line-height:1.3}
+.feito small{display:block;font-weight:500;color:var(--cinza);font-size:.82rem}
+.feito .ok{font-size:.78rem;font-weight:700;color:var(--verde-escuro);background:#e8f6ee;padding:4px 10px;border-radius:99px;white-space:nowrap}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding:56px 0 64px}}
+
+/* problemas */
+.problemas{background:var(--fundo)}
+.grade-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prob{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:24px}
+.prob .ic{width:46px;height:46px;border-radius:12px;background:#fff4d1;color:#9a6b00;display:grid;place-items:center;margin-bottom:16px}
+.prob .ic svg{width:24px;height:24px}
+.prob p{color:var(--cinza);font-size:.95rem;margin-top:6px}
+.ponte{margin-top:34px;text-align:center;font-size:1.15rem;font-weight:600;color:var(--marinho)}
+.ponte b{background:linear-gradient(transparent 60%,#ffe58a 60%)}
+@media(max-width:900px){.grade-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grade-4{grid-template-columns:1fr}}
+
+/* serviços */
+.serv{border:1px solid var(--linha);border-radius:var(--raio);padding:28px 24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;background:#fff}
+.serv:hover{border-color:var(--verde);box-shadow:0 12px 30px rgba(11,31,58,.08)}
+.serv .ic{width:52px;height:52px;border-radius:14px;background:var(--marinho);color:var(--amarelo);display:grid;place-items:center;margin-bottom:6px}
+.serv .ic svg{width:26px;height:26px}
+.serv p{color:var(--cinza);font-size:.95rem}
+.serv ul{list-style:none;display:grid;gap:6px;margin-top:4px;font-size:.92rem}
+.serv li{display:flex;gap:8px}
+.serv li::before{content:"✓";color:var(--verde);font-weight:800}
+.serv.sst{border-color:#f2d46b;background:linear-gradient(180deg,#fffbea,#fff 60%)}
+.serv .tag{align-self:flex-start;font-size:.72rem;font-weight:700;background:var(--amarelo);color:var(--marinho);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+
+/* resultados */
+.resultados{background:var(--marinho);color:#fff}
+.resultados h2{color:#fff}.resultados .rotulo{color:var(--amarelo)}.resultados .sub{color:#c7d3e4}
+.ad{display:grid;gap:14px}
+.ad-linha{display:grid;grid-template-columns:1.1fr 1fr auto 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--raio);padding:18px 22px}
+.ad-linha h3{color:#fff;font-size:1.02rem}
+.ad-antes,.ad-depois{display:flex;flex-direction:column}
+.ad-antes small,.ad-depois small{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ad-antes small{color:#ff9b8a}.ad-depois small{color:#6fe3a5}
+.ad-antes b{font-size:1.3rem;color:#ffd0c7;text-decoration:line-through;text-decoration-color:rgba(255,155,138,.6)}
+.ad-depois b{font-size:1.6rem;color:#fff}
+.ad-seta{color:var(--amarelo);font-size:1.4rem;font-weight:800}
+.nota{margin-top:18px;font-size:.86rem;color:#9fb0c8}
+.totais{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.total{background:var(--amarelo);color:var(--marinho);border-radius:var(--raio);padding:20px 22px}
+.total b{display:block;font-size:2.1rem;font-weight:800;line-height:1.1}
+.total span{font-weight:600;font-size:.95rem}
+@media(max-width:760px){
+  .ad-linha{grid-template-columns:1fr 1fr;gap:8px 16px}.ad-linha h3{grid-column:1/-1}.ad-seta{display:none}
+  .totais{grid-template-columns:1fr}
+}
+
+/* caso na prática (bonequinhos) */
+.caso{background:var(--fundo)}
+.caso-moldura{background:var(--marinho);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(11,31,58,.18)}
+
+/* projetos */
+.proj-grade{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.proj{border:1px solid var(--linha);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.proj-topo{padding:26px 26px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.proj-nome{display:flex;align-items:center;gap:12px}
+.proj-nome h3{font-size:1.4rem;line-height:1.15}
+.proj-nome h3 small{display:block;font-size:.78rem;font-weight:600;color:var(--cinza)}
+.status{font-size:.74rem;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.status.on{background:#e8f6ee;color:var(--verde-escuro)}
+.status.breve{background:#fff4d1;color:#8a6100}
+.proj-corpo{padding:14px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj-corpo p{color:var(--cinza)}
+.proj-corpo ul{list-style:none;display:grid;gap:6px;font-size:.94rem}
+.proj-corpo li{display:flex;gap:8px}.proj-corpo li::before{content:"✓";color:var(--verde);font-weight:800}
+.proj-corpo .bt{align-self:flex-start;margin-top:auto}
+.proj-img{background:var(--fundo);border-top:1px solid var(--linha);aspect-ratio:16/8;display:grid;place-items:center;overflow:hidden}
+.proj-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.proj-img.sst{background:linear-gradient(135deg,#fff8dc,#fff)}
+.pasta{width:72%;display:grid;gap:8px}
+.pasta div{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:9px 14px;font-size:.88rem;font-weight:600}
+.pasta span{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.pasta .v{background:#e8f6ee;color:var(--verde-escuro)}.pasta .a{background:#fff4d1;color:#8a6100}.pasta .r{background:#fde8e4;color:#b23a22}
+@media(max-width:820px){.proj-grade{grid-template-columns:1fr}}
+
+/* quem sou */
+.quem .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.foto{position:relative}
+.foto img{width:100%;border-radius:20px;aspect-ratio:1;object-fit:cover;background:#dfe4ea}
+.foto .faixa{position:absolute;left:0;right:0;bottom:0;border-radius:0 0 20px 20px;height:12px}
+.foto .selo{position:absolute;right:-14px;top:22px;background:var(--amarelo);color:var(--marinho);font-weight:800;padding:12px 16px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.15);line-height:1.1;text-align:center}
+.foto .selo b{display:block;font-size:1.8rem}
+.foto .selo small{font-size:.76rem;font-weight:700}
+.citacao{margin:22px 0;padding:16px 20px;border-left:4px solid var(--amarelo);background:var(--fundo);border-radius:0 12px 12px 0;font-size:1.12rem;font-weight:600;color:var(--marinho)}
+.quem p{color:var(--cinza)}
+.quem p+p{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--fundo);border:1px solid var(--linha);color:var(--marinho)}
+.recruta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.recruta small{color:var(--cinza);font-size:.88rem;flex-basis:100%}
+@media(max-width:860px){.quem .wrap{grid-template-columns:1fr;gap:36px}.foto{max-width:380px}}
+
+/* como funciona */
+.como{background:var(--fundo)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+.passo{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:28px 24px;position:relative}
+.passo::before{counter-increment:p;content:counter(p);width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;font-size:1.2rem;display:grid;place-items:center;margin-bottom:16px}
+.passo p{color:var(--cinza);font-size:.95rem;margin-top:6px}
+.passo .gratis{position:absolute;top:24px;right:20px;font-size:.72rem;font-weight:800;background:var(--amarelo);color:var(--marinho);padding:4px 10px;border-radius:99px;text-transform:uppercase}
+@media(max-width:820px){.passos{grid-template-columns:1fr}}
+
+/* contato */
+.contato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contato .bt-zap{margin-top:26px}
+.contato .direto{margin-top:16px;color:var(--cinza);font-size:.95rem}
+form{background:var(--fundo);border:1px solid var(--linha);border-radius:18px;padding:28px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:var(--marinho)}
+input,select,textarea{font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--linha);border-radius:10px;background:#fff;color:var(--texto);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde)}
+textarea{min-height:90px;resize:vertical}
+.erro{color:#b23a22;font-size:.88rem;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:820px){.contato .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--marinho);color:#9fb0c8;font-size:.88rem;padding:26px 0}
+.rod-marca{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.rod-marca b{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.flutua{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30;transition:transform .15s}
+.flutua:hover{transform:scale(1.07)}
+.flutua svg{width:30px;height:30px;fill:#062b14}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt,.flutua{transition:none}.painel-t b::before{animation:none}}
+
+/* ===== KIT ZAAC (cenas com bonecos), só dentro de .caso-moldura ===== */
+.caso-moldura{
+  --tinta:#0b1f3a;--chapa:#10294b;--chapa-2:#16355f;--linha:#28497a;--papel:#f1f5fb;--nevoa:#a9bad3;
+  --humano:#ffc61a;--humano-claro:#ffe08a;--humano-fundo:#0b1f3a;--maquina:#2fd68a;--maquina-fundo:#0b1f3a;
+  --whats:#25d366;--erro:#ff7a7a;--f-maquina:'Chakra Petch','Trebuchet MS','Segoe UI',sans-serif;--f-texto:'Figtree','Segoe UI',system-ui,sans-serif;
+  color:var(--papel);font-family:var(--f-texto)
+}
+.caso-moldura .bt{font-family:var(--f-maquina);border-radius:0;padding:13px 22px;font-size:.98rem}
+.caso-moldura .bt-w{background:var(--whats);color:#052e14}
+.caso-moldura .bt-l{background:var(--chapa-2);color:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.caso-moldura .palco{background:linear-gradient(180deg,#0c2342 0,#123058 85%,#0a1b33 85%,#0a1b33 100%)!important}
 /* ===== rosto do robô ===== */
 .rosto{display:block;width:100%;height:auto;overflow:visible}
 .rosto .cabeca{animation:flutua 5s ease-in-out infinite}
@@ -182,428 +339,270 @@ h3{font-family:var(--f-maquina);font-weight:600;font-size:1.08rem;line-height:1.
   .ator,.ator.z{transition:none}
   .ator.andando .perna,.ator.andando .braco,.ator.andando .boneco,.ator.fala .boneco,.ator.pula .boneco,.chama,.balao,.emo{animation:none}
 }
-
-/* botão flutuante */
-.flutua{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--whats);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.3);z-index:40;transition:transform .15s}
-.flutua:hover{transform:scale(1.07)}
-.flutua svg{width:29px;height:29px;fill:#052e14}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .rosto .cabeca,.rosto .antena-luz,.rosto .nucleo{animation:none}
-  .entra{animation:none}
-  .bt,.flutua{transition:none}
-}
-
-
-/* ===== página adrianonovais.com.br ===== */
-section{padding-block:clamp(52px,8vw,96px)}
-.cab{display:grid;gap:10px;margin-bottom:clamp(22px,3.5vw,36px)}
-
-/* topo */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--tinta)}
-header.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(9,12,17,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-.topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
-.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-maquina);font-weight:700;font-size:1.08rem;white-space:nowrap}
-.marca i{width:24px;height:20px;border-radius:7px;background:radial-gradient(circle at 32% 50%,var(--maquina) 0 2.6px,transparent 3.2px),radial-gradient(circle at 68% 50%,var(--maquina) 0 2.6px,transparent 3.2px),#04070b;box-shadow:0 0 0 1.5px #55677a;flex:none}
-.topo nav{display:flex;gap:24px;font-size:.92rem;font-weight:500;color:var(--nevoa)}
-.topo nav a{text-decoration:none}.topo nav a:hover{color:var(--papel)}
-.topo .bt{padding:9px 16px;font-size:.88rem}
-@media(max-width:860px){.topo nav{display:none}}
-
-/* hero: passe as tarefas pro robô */
-.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(26px,4vw,52px) clamp(44px,6vw,76px)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 38%,transparent 0,var(--tinta) 100%);z-index:-1}
-.hero-in{display:grid;justify-items:center;text-align:center;gap:clamp(12px,1.8vw,18px)}
-.boot{font:600 .9rem/1.3 var(--f-maquina);color:var(--maquina);min-height:1.3em}
-.boot::after{content:"_";animation:pulsa 1s steps(1) infinite}
-.hero h1{font-family:var(--f-maquina);font-weight:700;font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.06;max-width:17ch;text-wrap:balance}
-.hero h1 b{color:var(--maquina);font-weight:700}
-.hero .sub{font-size:clamp(1rem,1.5vw,1.14rem);color:#c9d3db;max-width:56ch}
-.demo{width:min(1000px,100%);display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,24vw,270px) minmax(0,1fr);gap:clamp(12px,2.4vw,30px);align-items:stretch;margin-top:8px;text-align:left}
-.demo-col{display:flex;flex-direction:column;gap:8px;min-height:330px;padding:14px;background:rgba(17,24,32,.82);border:1px solid var(--linha)}
-.demo-t{font:600 .86rem/1 var(--f-maquina);color:var(--humano);display:flex;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--linha)}
-.demo-t.f{color:var(--maquina)}
-.tarefas{display:grid;gap:7px}
-.tarefa{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left;font:500 .93rem/1.25 var(--f-texto);color:var(--papel);background:var(--chapa-2);border:1px solid var(--linha);border-left:3px solid var(--humano);padding:9px 11px;cursor:pointer;transition:border-color .15s,transform .15s}
-.tarefa small{font:600 .78rem/1 var(--f-maquina);color:var(--humano-claro);white-space:nowrap}
-.tarefa:hover{border-color:var(--humano);transform:translateX(4px)}
-.tarefa:focus-visible,#tudo:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
-.tarefa.foi{opacity:.28;border-left-color:var(--linha);cursor:default;text-decoration:line-through;transform:none}
-.demo-robo{position:relative;align-self:center}
-.demo-robo::before{content:"";position:absolute;inset:8% -6% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(63,230,212,.2),transparent);z-index:-1}
-.demo-robo.come .rosto{animation:come .45s ease-out}
-@keyframes come{30%{transform:scale(1.07)}}
-.log{list-style:none;display:grid;gap:7px}
-.log li{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:baseline;font-size:.93rem;line-height:1.25;animation:entra .3s both}
-.log li::before{content:"";width:8px;height:8px;background:var(--maquina);transform:rotate(45deg)}
-.log .vazio{color:var(--nevoa);display:block}.log .vazio::before{display:none}
-.volta{margin-top:auto;padding-top:10px;border-top:1px solid var(--linha);font-size:.9rem;color:#c9d3db}
-.volta b{display:block;font:700 clamp(2.2rem,4vw,3rem)/1 var(--f-maquina);color:var(--maquina);font-variant-numeric:tabular-nums}
-#tudo{margin-top:4px;font:600 .86rem/1 var(--f-maquina);color:var(--papel);background:none;border:1px dashed var(--linha);padding:10px;cursor:pointer}
-#tudo:hover{border-color:var(--maquina);color:var(--maquina)}
-.voa{position:fixed;z-index:60;margin:0;pointer-events:none}
-.demo-fim{font-weight:600;font-size:1.08rem;max-width:60ch;animation:entra .4s both}
-.demo-fim b{color:var(--maquina);font-family:var(--f-maquina)}
-.demo-fim small{display:block;font-weight:400;font-size:.82rem;color:var(--nevoa);margin-top:4px}
-@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:.88rem;color:var(--nevoa)}
-.selos span{display:inline-flex;align-items:center;gap:8px}
-.selos span::before{content:"";width:7px;height:7px;background:var(--maquina);transform:rotate(45deg)}
-@media(max-width:760px){
-  .demo{grid-template-columns:1fr}
-  .demo-robo{width:150px;justify-self:center;order:-1}
-  .demo-col{min-height:0}
-  .log{min-height:3em}
-}
-@media(prefers-reduced-motion:reduce){.boot::after{animation:none}.demo-robo.come .rosto{animation:none}}
-
-/* conta do tempo */
-.conta{--chanfro:22px}
-.conta-in{padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
-.conta-ctrl{display:grid;gap:18px}
-.conta-ctrl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;font-weight:500;font-size:.96rem;color:#c9d3db}
-.conta-ctrl output{font-family:var(--f-maquina);font-weight:700;font-size:1.15rem;color:var(--papel);font-variant-numeric:tabular-nums}
-.conta-ctrl input{grid-column:1/-1;width:100%;accent-color:var(--maquina);height:28px;cursor:pointer}
-.conta-res{display:grid;gap:14px;justify-items:start}
-.conta-num{font-family:var(--f-maquina);font-weight:700;line-height:.95;color:var(--maquina);font-size:clamp(4rem,11vw,7rem);font-variant-numeric:tabular-nums}
-.conta-num span{display:block;font-size:.17em;line-height:1.3;font-weight:500;color:var(--papel);margin-top:.4em}
-.conta-res ul{list-style:none;display:grid;gap:6px;color:#c9d3db}
-.conta-res li b{font-family:var(--f-maquina);color:var(--papel);font-variant-numeric:tabular-nums}
-.conta-robo{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;background:var(--chapa-2);border:1px solid var(--linha);padding:10px 14px;border-radius:14px;font-weight:500;min-height:4.6em;width:100%}
-.conta-nota{font-size:.8rem;color:var(--nevoa)}
-@media(max-width:760px){.conta-in{grid-template-columns:1fr}}
-
-/* o que muda */
-.muda{display:grid;border-top:1px solid var(--linha)}
-.muda>div{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--linha);align-items:baseline}
-.muda h3{color:var(--nevoa);font-weight:600}
-.muda .antes{color:var(--nevoa);text-decoration:line-through;text-decoration-color:rgba(154,168,181,.5)}
-.muda .depois{font-weight:600;color:var(--papel);display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:baseline}
-.muda .depois::before{content:"";width:9px;height:9px;background:var(--maquina);transform:rotate(45deg) translateY(-1px)}
-.muda .topo-col{font-family:var(--f-maquina);font-weight:600;font-size:.86rem;color:var(--nevoa);text-decoration:none}
-.muda .topo-col.f{color:var(--maquina);display:block}.muda .topo-col.f::before{display:none}
-@media(max-width:700px){.muda>div{grid-template-columns:1fr;gap:4px}.muda>div:first-child{display:none}}
-.tambem{display:grid;border-top:1px solid var(--linha);margin-top:34px}
-.tambem div{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr) auto;gap:8px 24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
-.tambem p{color:#c9d3db}
-.tambem a{color:var(--maquina);font-weight:600;white-space:nowrap}
-.tambem em{font:600 .72rem/1 var(--f-maquina);font-style:normal;color:var(--humano);border:1px solid var(--humano);padding:3px 6px;margin-left:8px;vertical-align:middle;white-space:nowrap}
-@media(max-width:700px){.tambem div{grid-template-columns:1fr;gap:4px}}
-.sis-fim{margin-top:22px;color:var(--nevoa)}
-.sis-fim a{color:var(--maquina);font-weight:600}
-
-/* sistemas */
-.sis-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.sis{display:grid}
-.sis-in{padding:22px 22px 20px;display:grid;gap:10px;align-content:start;grid-template-rows:auto auto 1fr auto;height:100%}
-.sis-ic{width:38px;height:38px;display:grid;place-items:center;color:var(--maquina);background:var(--chapa-2);border:1px solid var(--linha)}
-.sis-ic svg{width:20px;height:20px}
-.sis p{color:var(--nevoa);font-size:.95rem}
-.sis .mais{justify-self:start;margin-top:6px;display:inline-flex;align-items:center;gap:9px;background:none;border:0;cursor:pointer;font-family:var(--f-maquina);font-weight:600;font-size:.95rem;color:var(--papel);padding:8px 0;min-height:44px}
-.sis .mais i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--maquina);color:#04201c;transition:transform .2s;flex:none}
-.sis .mais i svg{width:12px;height:12px;margin-left:2px}
-.sis .mais:hover i{transform:scale(1.14)}
-.sis .mais small{font-family:var(--f-texto);font-weight:400;color:var(--nevoa);font-size:.8rem}
-.sis.placa::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--maquina);transform:scaleX(0);transform-origin:left;transition:transform .45s}
-.sis.placa:hover::after,.sis.placa:focus-within::after{transform:scaleX(1)}
-.sis.zml{grid-column:1/-1;--chanfro:22px}
-.sis.zml .sis-in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto;gap:clamp(16px,3vw,36px);align-items:center;padding:clamp(20px,3vw,32px)}
-.sis.zml .txt{display:grid;gap:10px;justify-items:start}
-.sis.zml h3{font-size:clamp(1.25rem,2.4vw,1.7rem)}
-.sis.zml img{display:block;width:100%;height:auto;border:1px solid var(--linha)}
-.sis.zml .duas{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.etq{font-family:var(--f-maquina);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;background:#0f3a36;color:var(--maquina);justify-self:start}
-.etq.q{background:#3d2015;color:var(--humano-claro)}
-@media(max-width:900px){.sis-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.sis-grade{grid-template-columns:1fr}.sis.zml .sis-in{grid-template-columns:1fr}}
-
-/* seu negócio (chat) */
-.serve{background:var(--maquina-fundo);border-block:1px solid var(--linha)}
-.serve-grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:start}
-.serve .esq{display:grid;gap:16px}
-.segs{display:flex;flex-wrap:wrap;gap:8px}
-.segs button{font-family:var(--f-texto);font-weight:500;font-size:.9rem;padding:8px 13px;background:rgba(245,238,231,.06);border:1px solid rgba(245,238,231,.18);cursor:pointer;border-radius:999px;min-height:40px}
-.segs button:hover{border-color:var(--maquina);color:var(--maquina)}
-.assist{background:var(--chapa);border:1px solid var(--linha);display:flex;flex-direction:column;min-width:0;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.chat-topo{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--linha);background:var(--chapa-2)}
-.chat-topo .av{width:44px;flex:none}
-.chat-topo b{display:block;font-family:var(--f-maquina);font-size:.98rem}
-.chat-topo small{color:var(--maquina);font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
-.chat-topo small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--maquina);animation:pulsa 1.6s infinite}
-.chat-msgs{padding:16px;display:flex;flex-direction:column;gap:10px;max-height:440px;min-height:230px;overflow-y:auto}
-.cm{max-width:88%;padding:10px 14px;border-radius:14px;font-size:.96rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
-.cm.bot{background:#0f2b2c;box-shadow:inset 0 0 0 1px rgba(63,230,212,.28);border-top-left-radius:3px;align-self:flex-start}
-.cm.eu{background:var(--humano);color:#2a1208;border-top-right-radius:3px;align-self:flex-end;font-weight:500}
-.cm.digitando{display:flex;gap:5px;padding:14px}
-.cm.digitando i{width:7px;height:7px;border-radius:50%;background:var(--maquina);animation:pulsa 1s infinite}
-.cm.digitando i:nth-child(2){animation-delay:.15s}.cm.digitando i:nth-child(3){animation-delay:.3s}
-.chat-base{border-top:1px solid var(--linha);padding:12px;background:var(--chapa-2)}
-.chat-base form{display:flex;gap:8px;align-items:flex-end}
-.chat-base input[type=text],.chat-base input[type=tel],.chat-base textarea{flex:1;min-width:0;font:inherit;font-size:.98rem;padding:11px 13px;border:1.5px solid var(--linha);background:var(--tinta);color:var(--papel);resize:none;border-radius:0}
-.chat-base input:focus,.chat-base textarea:focus{outline:none;border-color:var(--maquina)}
-.chat-base ::placeholder{color:#7d7585}
-.chat-base .nota{font-size:.78rem;color:var(--nevoa);margin-top:8px}
-.chat-base .opcoes{display:flex;flex-wrap:wrap;gap:8px}
-.chat-base .coluna{display:grid;gap:10px}
-.chat-base label.ok{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:.84rem;align-items:start;color:var(--nevoa)}
-.chat-base label.ok input{margin-top:4px;accent-color:var(--maquina)}
-.chat-base .erro{color:var(--erro);font-size:.84rem}
-.chat-base .bt{padding:11px 16px;font-size:.92rem}
-.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.atalhos button{font-family:var(--f-texto);font-weight:500;font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--linha);background:var(--chapa);cursor:pointer}
-.atalhos button:hover{border-color:var(--maquina);color:var(--maquina)}
-.armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media(max-width:860px){.serve-grade{grid-template-columns:1fr}.chat-msgs{max-height:380px}.serve{background:var(--humano-fundo)}}
-
-/* como funciona + quem faz */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:start}
-.passos{list-style:none;display:grid;gap:0;counter-reset:p}
-.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;padding-bottom:22px;position:relative}
-.passos li::before{content:counter(p);width:44px;height:44px;display:grid;place-items:center;font-family:var(--f-maquina);font-weight:700;background:var(--chapa-2);border:1px solid var(--linha);color:var(--maquina);position:relative;z-index:1}
-.passos li:not(:last-child)::after{content:"";position:absolute;left:22px;top:44px;bottom:0;width:1px;background:var(--linha)}
-.passos p{color:var(--nevoa);font-size:.95rem}
-.quem{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:start}
-.foto{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-maquina);font-weight:700;font-size:1.7rem;color:var(--maquina);background:var(--chapa);border:1.5px solid var(--maquina);overflow:hidden}
-.foto img{width:100%;height:100%;object-fit:cover}
-.quem p{margin-top:10px;color:#d6cdd6;font-size:.98rem}
-.quem .cit{font-size:1.1rem;font-weight:500;color:var(--papel);line-height:1.45}
-@media(max-width:820px){.duo{grid-template-columns:1fr}}
-@media(max-width:460px){.quem{grid-template-columns:1fr}}
-
-/* contato */
-.contato{border-top:1px solid var(--linha);background:radial-gradient(900px 400px at 85% 100%,rgba(63,230,212,.07),transparent 70%),var(--tinta)}
-.contato-grade{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:start}
-.contato ul{list-style:none;margin-top:18px;display:grid;gap:8px;color:#d6cdd6}
-.contato li{display:grid;grid-template-columns:20px 1fr;align-items:baseline}
-.contato li::before{content:"";width:7px;height:7px;background:var(--maquina);transform:rotate(45deg) translateY(-2px)}
-.numero{margin-top:18px;font-size:.92rem;color:var(--nevoa)}
-.numero b{font-family:var(--f-maquina);color:var(--papel);font-weight:600;user-select:all}
-form.pedido{--chanfro:20px}
-form.pedido .in{padding:clamp(18px,3vw,26px);display:grid;gap:13px}
-.linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-form.pedido label{display:grid;gap:5px;font-weight:600;font-size:.86rem;color:var(--nevoa)}
-form.pedido input,form.pedido select,form.pedido textarea{font:inherit;font-size:.98rem;padding:11px 12px;border:1.5px solid var(--linha);background:var(--tinta);color:var(--papel);width:100%;border-radius:0}
-form.pedido input:focus,form.pedido select:focus,form.pedido textarea:focus{outline:none;border-color:var(--maquina)}
-form.pedido textarea{min-height:76px;resize:vertical}
-@media(max-width:820px){.contato-grade{grid-template-columns:1fr}}
-@media(max-width:460px){.linha2{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--linha);padding-block:22px;font-size:.86rem;color:var(--nevoa)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-right:max(86px,env(safe-area-inset-right,0px))}
-
-/* ===== sistemas prontos ===== */
-#prontos .pronto{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;background:var(--chapa);border:1px solid var(--linha);border-radius:18px;padding:24px}
-#prontos .pronto img{width:100%;height:auto;border-radius:12px;border:1px solid var(--linha);display:block}
-#prontos .tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--maquina);border:1px solid var(--maquina);border-radius:99px;padding:3px 10px;margin-bottom:10px}
-#prontos .pronto h3{font-size:1.5rem;margin-bottom:8px}
-#prontos .pronto p{color:var(--nevoa)}
-#prontos .pronto ul{list-style:none;margin:14px 0 18px;display:grid;gap:6px}
-#prontos .pronto li::before{content:"✓ ";color:var(--maquina);font-weight:700}
-#prontos .bts{display:flex;flex-wrap:wrap;gap:10px}
-#prontos .planilhas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-#prontos .planilha{background:var(--chapa);border:1px solid var(--linha);border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
-#prontos .planilha:hover{border-color:var(--humano)}
-#prontos .planilha b{color:var(--papel)}
-#prontos .planilha span{color:var(--nevoa);font-size:.9rem;flex:1}
-#prontos .planilha em{font-style:normal;color:var(--humano);font-weight:700;font-size:.9rem}
-@media(max-width:900px){#prontos .pronto{grid-template-columns:1fr}#prontos .planilhas{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){#prontos .planilhas{grid-template-columns:1fr}}
 </style>
-<!--/HEAD-->
 </head>
 <body>
-<!--BODY-->
+
 <header class="topo">
-  <div class="wrap topo-in">
-    <a class="marca" href="#inicio"><i aria-hidden="true"></i>Adriano Novais</a>
-    <nav aria-label="Seções"><a href="#prontos">Prontos</a><a href="#pratica">Na prática</a><a href="#conta">Faça a conta</a><a href="#serve">Seu negócio</a><a href="#sobre">Quem faz</a></nav>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><span>Adriano Novais<small>IA aplicada a empresas</small></span></a>
+    <nav aria-label="Menu">
+      <a href="#servicos">O que faço</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Quem sou</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="bt bt-zap js-whats" data-msg="Olá, Adriano! Vim pelo seu site e quero saber como a IA pode ajudar minha empresa." style="padding:10px 18px;font-size:.92rem">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="hero">
-    <canvas id="fundo" aria-hidden="true"></canvas>
-    <div class="wrap hero-in">
-      <p class="boot" id="boot" aria-hidden="true"></p>
-      <h1>Tudo que se repete no seu negócio, <b>um robô faz.</b></h1>
-      <p class="sub">Teste agora: clique numa tarefa e passe para o Zaac. Tempo que volta para você é tempo para vender mais.</p>
-      <div class="demo">
-        <div class="demo-col">
-          <p class="demo-t"><span>Hoje, na sua mão</span><span id="resta">6 tarefas</span></p>
-          <div class="tarefas" id="tarefas"></div>
-          <button type="button" id="tudo">Passar tudo de uma vez</button>
-        </div>
-        <div class="demo-robo" id="rosto-hero"></div>
-        <div class="demo-col">
-          <p class="demo-t f"><span>Com o Zaac</span><span>automático</span></p>
-          <ol class="log" id="log" aria-live="polite"><li class="vazio">Nada ainda. Clique numa tarefa ao lado.</li></ol>
-          <p class="volta"><b id="min">0 min</b>de volta para você, todo dia</p>
-        </div>
-      </div>
-      <p class="demo-fim" id="demo-fim" hidden></p>
+
+<!-- 1. TOPO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="rotulo">Inteligência Artificial para empresas</span>
+      <h1>Uso Inteligência Artificial para sua empresa <em>vender mais, gastar menos</em> e parar de perder tempo.</h1>
+      <p class="sub">Automatizo atendimento, planilhas e tarefas repetitivas com IA. Você ganha tempo, reduz custo e enxerga o lucro de verdade.</p>
       <div class="acoes">
-        <a class="bt bt-w js-whats" href="#" data-msg="Olá, Adriano! Vim pelo site e quero automatizar meu negócio.">Quero automatizar meu negócio</a>
-        <a class="bt bt-l" href="#pratica">Ver na prática</a>
+        <a class="bt bt-zap js-whats" data-msg="Olá, Adriano! Vim pelo seu site e quero um diagnóstico grátis da minha empresa.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Quero um diagnóstico grátis</a>
+        <a class="bt bt-claro" href="#servicos">Ver o que eu faço</a>
       </div>
-      <div class="selos"><span>Você aprova antes</span><span>Sem fidelidade longa</span><span>Suporte direto com o Adriano</span></div>
+      <ul class="selos">
+        <li>12 anos de campo em Segurança do Trabalho</li>
+        <li>IA aplicada na prática</li>
+        <li>Atendo todo o Brasil</li>
+      </ul>
     </div>
-  </section>
+    <div class="painel" aria-label="Exemplo do que a IA faz sozinha">
+      <div class="painel-t"><span>Hoje, no automático</span><b>IA trabalhando</b></div>
+      <div class="feito"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-chat"/></svg></span><p>Cliente atendido às 22h<small>orçamento enviado na hora</small></p><span class="ok">feito</span></div>
+      <div class="feito"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-tabela"/></svg></span><p>Vendas lançadas na planilha<small>sem digitar nada</small></p><span class="ok">feito</span></div>
+      <div class="feito"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-grafico"/></svg></span><p>Lucro real de cada venda<small>com taxas, frete e anúncio</small></p><span class="ok">feito</span></div>
+      <div class="feito"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-capacete"/></svg></span><p>ASO e NR-35 vencendo em 15 dias<small>aviso enviado ao responsável</small></p><span class="ok">feito</span></div>
+    </div>
+  </div>
+</section>
+<div class="faixa" aria-hidden="true"></div>
 
+<!-- 2. PROBLEMAS -->
+<section class="problemas">
+  <div class="wrap">
+    <div class="cab centro">
+      <span class="rotulo">Você se reconhece?</span>
+      <h2>Onde a sua empresa perde dinheiro sem perceber</h2>
+    </div>
+    <div class="grade-4">
+      <div class="prob"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-relogio"/></svg></span><h3>Atendimento lento</h3><p>O cliente pergunta o preço, espera horas e compra do concorrente que respondeu primeiro.</p></div>
+      <div class="prob"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-tabela"/></svg></span><h3>Planilhas manuais</h3><p>Dados digitados à mão, em várias planilhas, com erro. Ninguém sabe o número certo.</p></div>
+      <div class="prob"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-repete"/></svg></span><h3>Tarefas repetitivas</h3><p>Copiar, colar, conferir, cobrar, lembrar. Horas por semana que poderiam ir para vender.</p></div>
+      <div class="prob"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-dinheiro"/></svg></span><h3>Custo alto</h3><p>Mais gente fazendo trabalho operacional e pouca clareza de onde o dinheiro está indo.</p></div>
+    </div>
+    <p class="ponte">Tudo isso tem solução: <b>deixar a IA fazer o repetitivo</b> e você cuidar do que dá lucro.</p>
+  </div>
+</section>
 
-  <section id="prontos">
-    <div class="wrap">
-      <div class="cab">
-        <h2>Sistemas <em>prontos</em> para usar hoje</h2>
-        <p class="sub">Já funcionando, sem esperar projeto. Clique para conhecer.</p>
-      </div>
-      <div class="pronto">
-        <img src="zaac-ml/img2/painel.jpg" alt="Painel do Zaac ML" width="1440" height="900" loading="lazy">
-        <div>
-          <span class="tag">Para quem vende no Mercado Livre</span>
-          <h3>Zaac ML</h3>
-          <p>O lucro real de cada venda, com frete, ADS, imposto e custos na conta. DRE, fluxo de caixa, expedição e atendimento de todas as suas contas numa tela só.</p>
-          <ul><li>Anúncios que dão prejuízo e o preço mínimo</li><li>DRE pronto para o contador</li><li>15 dias grátis, sem cartão</li></ul>
-          <div class="bts"><a class="bt bt-q" href="zaac-ml/">Saiba mais</a><a class="bt bt-l" href="https://zaacml.adrianonovais.com.br/cadastro">Testar grátis</a></div>
+<!-- 3. O QUE EU FAÇO -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="cab">
+      <span class="rotulo">O que eu faço</span>
+      <h2>Quatro formas de colocar a IA para trabalhar na sua empresa</h2>
+    </div>
+    <div class="grade-4">
+      <article class="serv">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-chat"/></svg></span>
+        <h3>Atendimento com IA</h3>
+        <p>Um assistente no WhatsApp que responde, qualifica e agenda, 24 horas por dia.</p>
+        <ul><li>Resposta em segundos</li><li>Orçamento e agenda</li><li>Passa para você quando precisa</li></ul>
+      </article>
+      <article class="serv">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-engrenagem"/></svg></span>
+        <h3>Automação de processos</h3>
+        <p>O que hoje é copiar, colar e conferir passa a acontecer sozinho.</p>
+        <ul><li>Fim do retrabalho em planilha</li><li>Cobrança e lembretes</li><li>Relatórios prontos</li></ul>
+      </article>
+      <article class="serv">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-tela"/></svg></span>
+        <h3>Sistemas sob medida</h3>
+        <p>Um painel feito para o jeito que a sua empresa trabalha, sem pagar por função que não usa.</p>
+        <ul><li>Lucro e custos na tela</li><li>Pedidos e estoque</li><li>Acesso pelo celular</li></ul>
+      </article>
+      <article class="serv sst">
+        <span class="tag">Minha especialidade</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-capacete"/></svg></span>
+        <h3>IA para Segurança do Trabalho</h3>
+        <p>Documentos, treinamentos e prazos de SST controlados com IA, por quem é do campo.</p>
+        <ul><li>ASO, NRs e EPIs em dia</li><li>Alerta antes de vencer</li><li>Relatórios com foto</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. RESULTADOS -->
+<section class="resultados" id="resultados">
+  <div class="wrap">
+    <div class="cab">
+      <span class="rotulo">Resultados</span>
+      <h2>Antes e depois da automação</h2>
+      <p class="sub">O que muda no dia a dia de uma pequena empresa quando a IA assume o trabalho repetitivo.</p>
+    </div>
+    <div class="ad">
+      <div class="ad-linha"><h3>Tempo de resposta ao cliente</h3><div class="ad-antes"><small>Antes</small><b>até 4 horas</b></div><span class="ad-seta">→</span><div class="ad-depois"><small>Depois</small><b>menos de 1 min</b></div></div>
+      <div class="ad-linha"><h3>Lançar vendas e conferir planilhas</h3><div class="ad-antes"><small>Antes</small><b>2 h por dia</b></div><span class="ad-seta">→</span><div class="ad-depois"><small>Depois</small><b>10 min</b></div></div>
+      <div class="ad-linha"><h3>Saber o lucro real de cada venda</h3><div class="ad-antes"><small>Antes</small><b>no fim do mês</b></div><span class="ad-seta">→</span><div class="ad-depois"><small>Depois</small><b>na hora</b></div></div>
+      <div class="ad-linha"><h3>Documentos de SST vencidos</h3><div class="ad-antes"><small>Antes</small><b>descobertos na portaria</b></div><span class="ad-seta">→</span><div class="ad-depois"><small>Depois</small><b>aviso 15 dias antes</b></div></div>
+    </div>
+    <div class="totais">
+      <div class="total"><b>40 h</b><span>de trabalho devolvidas por mês</span></div>
+      <div class="total"><b>R$ 2.000</b><span>de custo operacional a menos por mês</span></div>
+      <div class="total"><b>0</b><span>cliente sem resposta fora do horário</span></div>
+    </div>
+    <p class="nota">Números de exemplo, com base em uma empresa pequena com 1 a 3 pessoas no administrativo e hora de trabalho a R$ 50. No diagnóstico gratuito, faço essa conta com os números da sua empresa.</p>
+  </div>
+</section>
+
+<!-- CASO NA PRÁTICA (bonequinhos) -->
+<section class="caso" id="na-pratica">
+  <div class="wrap">
+    <div class="cab">
+      <span class="rotulo">Exemplo de caso</span>
+      <h2>Veja como funciona na prática</h2>
+      <p class="sub">Três situações comuns em pequenas empresas, e o que acontece quando a IA entra para resolver. Escolha uma cena.</p>
+    </div>
+    <div class="caso-moldura"><div id="teatro"></div></div>
+  </div>
+</section>
+
+<!-- 5. PROJETOS -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="cab">
+      <span class="rotulo">Projetos</span>
+      <h2>Sistemas que eu desenvolvi</h2>
+      <p class="sub">Produtos reais da <b>Zaac</b>, a marca de sistemas que eu criei, feitos do zero com IA para problemas que eu vivi de perto.</p>
+    </div>
+    <div class="proj-grade">
+      <article class="proj">
+        <div class="proj-topo"><div class="proj-nome"><img src="zaac-logo.svg" alt="" width="44" height="44"><h3>Zaac ML</h3></div><span class="status on">No ar</span></div>
+        <div class="proj-corpo">
+          <p>Sistema para quem vende no Mercado Livre. Mostra o lucro real de cada venda e de cada anúncio, já descontando taxas, frete, imposto e anúncios.</p>
+          <ul><li>Lucro por anúncio e DRE do mês</li><li>Fluxo de caixa e expedição</li><li>Atendimento e reclamações num só lugar</li></ul>
+          <a class="bt bt-marinho" href="https://zaacml.adrianonovais.com.br" target="_blank" rel="noopener">Saiba mais</a>
         </div>
-      </div>
-      <div class="planilhas">
-        <a class="planilha" href="planilha/"><b>Planilha do Lucro Real</b><span>Para vendedores do Mercado Livre saberem quanto sobra em cada anúncio.</span><em>Saiba mais →</em></a>
-        <a class="planilha" href="familia/"><b>Família no Azul 2027</b><span>Orçamento da casa com limite por categoria e desafio das 52 semanas.</span><em>Saiba mais →</em></a>
-        <a class="planilha" href="saindo-do-vermelho/"><b>Saindo do Vermelho</b><span>Plano para quitar as dívidas, mês a mês.</span><em>Saiba mais →</em></a>
-        <a class="planilha" href="rotina-visual/"><b>Rotina Visual TEA</b><span>Kit para imprimir e organizar a rotina das crianças.</span><em>Saiba mais →</em></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="pratica">
-    <div class="wrap">
-      <div class="cab">
-        <h2>Seis cenas que acontecem <em>todo dia</em></h2>
-        <p class="sub">Assista, e na hora do aperto chame o Zaac. Depois faça as perguntas que um dono faria.</p>
-      </div>
-      <div id="teatro"></div>
-      <div class="tambem">
-        <div><h3>Site, Instagram e vídeos</h3><p>Para quem procura te achar: página de serviço, posts planejados e vídeos curtos do seu trabalho.</p><a class="js-whats" href="#" data-msg="Olá, Adriano! Quero saber mais sobre site, Instagram e vídeos.">Quero aparecer mais</a></div>
-        <div><h3>Zaac Finanças <em>em andamento</em></h3><p>Controle financeiro pelo WhatsApp: mande um texto ou áudio com o gasto e receba o resumo do mês.</p><a class="js-whats" href="#" data-msg="Olá, Adriano! Quero ser avisado quando o Zaac Finanças ficar pronto.">Avise-me quando lançar</a></div>
-      </div>
-      <p class="sis-fim">Seu caso não está aqui? Quase tudo que se repete dá para automatizar. <a href="#serve">Pergunte ao Zaac</a>.</p>
-    </div>
-  </section>
-
-  <section id="conta">
-    <div class="wrap">
-      <div class="cab">
-        <h2>Quanto tempo o repetitivo <em>come do seu mês?</em></h2>
-        <p class="sub">Mexa nos números. A conta é simples e você confere de cabeça.</p>
-      </div>
-      <div class="conta placa">
-        <div class="conta-in">
-          <div class="conta-ctrl">
-            <label>Mensagens e tarefas repetidas por dia<output id="o-msg">30</output><input type="range" id="c-msg" min="5" max="200" step="5" value="30"></label>
-            <label>Minutos gastos em cada uma<output id="o-min">2</output><input type="range" id="c-min" min="1" max="10" step="1" value="2"></label>
-            <label>Dias que você trabalha no mês<output id="o-dia">22</output><input type="range" id="c-dia" min="10" max="30" step="1" value="22"></label>
-            <label>Quanto vale a sua hora<output id="o-val">R$ 40</output><input type="range" id="c-val" min="10" max="300" step="5" value="40"></label>
-          </div>
-          <div class="conta-res" aria-live="polite">
-            <div class="conta-num"><b id="c-h">22</b><span>horas por mês só no repetitivo</span></div>
-            <ul><li><b id="c-ano">33</b> dias inteiros de trabalho por ano</li><li><b id="c-rs">R$ 880</b> do seu tempo, todo mês</li></ul>
-            <p class="conta-robo"><span id="rosto-conta" aria-hidden="true"></span><span id="c-fala"></span></p>
-            <a class="bt bt-w" id="c-zap" href="#" target="_blank" rel="noopener">Quero essas horas de volta</a>
-            <p class="conta-nota">Estimativa: tarefas × minutos × dias. Nem tudo dá para automatizar; na conversa o Adriano te diz o que dá.</p>
+        <div class="proj-img"><img src="zaac-ml/img2/painel.jpg" alt="Painel do Zaac ML com o resumo de vendas e lucro" loading="lazy"></div>
+      </article>
+      <article class="proj">
+        <div class="proj-topo"><div class="proj-nome"><img src="zaac-logo.svg" alt="" width="44" height="44"><h3>Pasta SST em dia<small>by Zaac</small></h3></div><span class="status breve">Em breve</span></div>
+        <div class="proj-corpo">
+          <p>Controle de documentos de Segurança do Trabalho para empreiteiros. O funcionário manda o documento pelo WhatsApp e ele cai organizado num painel, com aviso antes de vencer.</p>
+          <ul><li>ASO, NR-35, NR-18, NR-6 e EPIs</li><li>Aviso de vencimento automático</li><li>Treinamentos NR quando precisar</li></ul>
+          <a class="bt bt-marinho js-whats" data-msg="Olá, Adriano! Vi a Pasta SST em dia no seu site e quero saber mais.">Saiba mais</a>
+        </div>
+        <div class="proj-img sst" aria-hidden="true">
+          <div class="pasta">
+            <div>João · ASO <span class="v">em dia</span></div>
+            <div>Carlos · NR-35 <span class="a">vence em 12 dias</span></div>
+            <div>Pedro · Ficha de EPI <span class="r">vencido</span></div>
           </div>
         </div>
-      </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="muda" style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><h2>O que muda quando o repetitivo <em>sai da sua mão</em></h2></div>
-      <div class="muda">
-        <div><span></span><span class="topo-col">Hoje</span><span class="topo-col f">Com automação</span></div>
-        <div><h3>Atendimento</h3><p class="antes">O cliente espera você ter tempo</p><p class="depois">Resposta na hora, até de madrugada</p></div>
-        <div><h3>Agenda</h3><p class="antes">Falta sem aviso e horário vazio</p><p class="depois">Lembrete, confirmação e vaga reaproveitada</p></div>
-        <div><h3>Cobrança</h3><p class="antes">Você lembra, cobra e fica sem graça</p><p class="depois">A cobrança sai no dia, com o Pix pronto</p></div>
-        <div><h3>Controle</h3><p class="antes">Planilha atrasada e conta de cabeça</p><p class="depois">Os números do dia no seu celular</p></div>
-        <div><h3>Crescimento</h3><p class="antes">Mais cliente, mais correria</p><p class="depois">Mais cliente, mesma rotina</p></div>
+<!-- 6. QUEM SOU EU -->
+<section class="quem" id="sobre" style="background:var(--fundo)">
+  <div class="wrap">
+    <div class="foto">
+      <img src="foto-adriano.jpg" alt="Adriano Novais, de camisa polo azul-marinho" width="640" height="640">
+      <div class="faixa" aria-hidden="true"></div>
+      <div class="selo"><b>12</b><small>anos de<br>campo</small></div>
+    </div>
+    <div>
+      <span class="rotulo">Quem sou eu</span>
+      <h2>Adriano Novais</h2>
+      <p class="sub" style="margin-top:8px">Técnico em Segurança do Trabalho e especialista em IA aplicada a SST, vendas e negócios.</p>
+      <p class="citacao">“Não sou só de tecnologia. Conheço a operação.”</p>
+      <p>São 12 anos de campo em Segurança do Trabalho, em obras, indústrias e rodovias. Também vivo vendas, atendimento pelo WhatsApp e Mercado Livre no dia a dia, na representação comercial da família.</p>
+      <p>Por isso eu não entrego tecnologia por entregar: entendo o problema antes de automatizar e só coloco a IA onde ela traz resultado.</p>
+      <div class="chips"><span>Segurança do Trabalho</span><span>Automação com IA</span><span>Sistemas web</span><span>Vendas B2B</span><span>Mercado Livre</span><span>WhatsApp</span></div>
+      <div class="recruta" id="recruta">
+        <small>Recrutador? Meu perfil completo está no LinkedIn.</small>
+        <a class="bt bt-marinho" id="bt-linkedin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg>Ver LinkedIn</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="serve" id="serve">
-    <div class="wrap serve-grade">
-      <div class="esq">
-        <h2>Serve para o <em>meu</em> negócio?</h2>
-        <p class="sub" style="color:#d6cdd6">Conte para o Zaac o que você faz e o que gostaria de controlar. Ele responde na hora o que dá para automatizar e ainda sugere ideias.</p>
-        <div class="segs" id="segs" aria-label="Exemplos de negócio"></div>
-        <p class="sub" style="font-size:.9rem">Sem cadastro e sem compromisso. Se gostar, o Adriano te chama no WhatsApp.</p>
-      </div>
-      <div class="assist" id="chat">
-        <div class="chat-topo"><span class="av" id="rosto-chat" aria-hidden="true"></span><div><b>Zaac, o robô do Adriano</b><small>responde na hora</small></div></div>
-        <div class="chat-msgs" id="msgs" aria-live="polite"></div>
-        <div class="chat-base" id="base"></div>
-      </div>
+<!-- 7. COMO FUNCIONA -->
+<section class="como" id="como" style="background:#fff">
+  <div class="wrap">
+    <div class="cab centro">
+      <span class="rotulo">Como funciona</span>
+      <h2>Três passos simples</h2>
     </div>
-  </section>
+    <div class="passos">
+      <div class="passo"><span class="gratis">Grátis</span><h3>Diagnóstico</h3><p>Uma conversa rápida para entender sua rotina e achar onde a empresa perde tempo e dinheiro.</p></div>
+      <div class="passo"><h3>Proposta</h3><p>Você recebe por escrito o que será automatizado, o resultado esperado, o prazo e o valor.</p></div>
+      <div class="passo"><h3>Implantação</h3><p>Coloco para funcionar, treino sua equipe e acompanho de perto pelo WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section id="sobre">
-    <div class="wrap duo">
-      <div>
-        <div class="cab"><h2>Como funciona</h2></div>
-        <ol class="passos">
-          <li><div><h3>Conversa de 15 minutos</h3><p>Entendo a sua rotina e onde o tempo está indo embora.</p></div></li>
-          <li><div><h3>Proposta por escrito</h3><p>O que será feito, o prazo e o valor. Sem letra miúda.</p></div></li>
-          <li><div><h3>Implantação</h3><p>Eu configuro, você testa no seu negócio e aprova.</p></div></li>
-          <li><div><h3>Suporte</h3><p>Ajustes pelo WhatsApp sempre que precisar.</p></div></li>
-        </ol>
-      </div>
-      <div>
-        <div class="cab"><h2>Quem <em>faz</em></h2></div>
-        <div class="quem">
-          <div class="foto"><!-- TROCAR: <img src="foto-adriano.jpg" alt="Adriano Novais"> -->AN</div>
-          <div>
-            <h3>Adriano Novais</h3>
-            <p class="cit">“Já atendi cliente pelo WhatsApp o dia inteiro e já vendi no Mercado Livre. Sei o que é ficar preso no celular.”</p>
-            <p>Hoje uso IA para montar soluções simples, do tamanho do seu negócio. Você fala direto comigo, do começo ao fim.</p>
-            <p style="color:var(--nevoa);font-size:.9rem">Votuporanga, SP · atendimento online para todo o Brasil</p>
-          </div>
-        </div>
-      </div>
+<!-- 8. CONTATO -->
+<section class="contato" id="contato" style="background:var(--fundo)">
+  <div class="wrap">
+    <div>
+      <span class="rotulo">Contato</span>
+      <h2>Vamos ver o que dá para automatizar na sua empresa?</h2>
+      <p class="sub">O diagnóstico é gratuito e sem compromisso. Me chama no WhatsApp ou deixe seus dados que eu te respondo.</p>
+      <a class="bt bt-zap js-whats" data-msg="Olá, Adriano! Vim pelo seu site e quero um diagnóstico grátis da minha empresa.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+      <p class="direto" id="num-linha">WhatsApp: <b id="num-whats"></b> · Votuporanga, SP · atendo todo o Brasil</p>
     </div>
-  </section>
+    <form id="form" novalidate>
+      <label>Seu nome<input name="nome" required autocomplete="name"></label>
+      <label>Empresa e ramo<input name="empresa" required placeholder="Ex.: Loja de móveis, construtora"></label>
+      <label>O que você quer melhorar?
+        <select name="servico" required>
+          <option value="">Escolha uma opção</option>
+          <option>Atendimento no WhatsApp</option>
+          <option>Planilhas e tarefas repetitivas</option>
+          <option>Um sistema sob medida</option>
+          <option>Segurança do Trabalho</option>
+          <option>Vendas no Mercado Livre</option>
+          <option>Ainda não sei, quero o diagnóstico</option>
+        </select>
+      </label>
+      <p class="erro" id="f-erro" role="alert" hidden></p>
+      <button class="bt bt-zap" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-zap"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
 
-  <section class="contato" id="contato">
-    <div class="wrap contato-grade">
-      <div>
-        <h2 style="margin-top:10px">Qual parte do seu dia você quer <em>de volta</em>?</h2>
-        <p class="sub" style="margin-top:12px">Preencha e envie. O WhatsApp abre com a sua mensagem pronta para o Adriano.</p>
-        <ul><li>Resposta no mesmo dia</li><li>Proposta sem compromisso</li><li>Você aprova antes de qualquer coisa entrar no ar</li></ul>
-        <p class="numero">WhatsApp: <b id="num-whats"></b></p>
-      </div>
-      <form class="pedido placa" id="form">
-        <div class="in">
-          <div class="linha2">
-            <label for="f-nome">Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
-            <label for="f-neg">Tipo de negócio<input id="f-neg" name="negocio" required placeholder="Ex.: clínica, oficina"></label>
-          </div>
-          <label for="f-serv">O que você quer resolver?
-            <select id="f-serv" name="servico" required>
-              <option value="">Selecione</option><option>Atendimento no WhatsApp</option><option>Agenda e lembretes</option><option>Cobrança</option><option>Financeiro ou sistema</option><option>Site, Instagram ou vídeos</option><option>Mercado Livre (Zaac ML)</option><option>Quero conversar</option>
-            </select></label>
-          <label for="f-det">Detalhe (opcional)<textarea id="f-det" name="detalhe"></textarea></label>
-          <a class="bt bt-w" id="f-enviar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>Enviar pelo WhatsApp</a>
-          <p class="erro" id="f-erro" role="alert" style="color:var(--erro);font-size:.86rem" hidden></p>
-        </div>
-      </form>
-    </div>
-  </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="ano"></span> Adriano Novais · automação com IA para pequenos negócios</span><span>Votuporanga, SP</span></div></footer>
-<a class="flutua js-whats" href="#" data-msg="Olá, Adriano! Vim pelo seu site." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+<footer><div class="wrap"><span class="rod-marca">© <span id="ano"></span> Adriano Novais · criador da <img src="zaac-logo.svg" alt="" width="22" height="22"> <b>Zaac</b></span><span>Votuporanga, SP</span></div></footer>
+<a class="flutua js-whats" data-msg="Olá, Adriano! Vim pelo seu site." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zap"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol>
+  <symbol id="i-tabela" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-capacete" viewBox="0 0 24 24"><path d="M3 17h18M4 17a8 8 0 0 1 16 0"/><path d="M10 9V6h4v3"/><path d="M3 17v2h18v-2"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-repete" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-dinheiro" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-3 3 2 5-5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></symbol>
+</svg>
 
 <script>
 /* ===== KIT ZAAC · robô, teatro de cenas e fundo =====
@@ -824,83 +823,30 @@ window.Zaac={config:o=>Object.assign(CFG,o),rosto,teatro,whats,fundo,icones:IC,e
 </script>
 <script>
 "use strict";
-const WHATSAPP="5517997343205"; /* número do WhatsApp da empresa: 55 + DDD + número, só dígitos */
-const ZAAC_ML="zaac-ml/";       /* endereço da página do Zaac ML */
+/* ===== CONFIGURAÇÃO: troque aqui ===== */
+const WHATSAPP="5517997343205";  /* 55 + DDD + número, só dígitos */
+const LINKEDIN="";               /* cole o endereço do seu LinkedIn, ex.: https://www.linkedin.com/in/seu-perfil */
+const ZAAC_ML="https://zaacml.adrianonovais.com.br";
+
 Zaac.config({whats:WHATSAPP,nomeRobo:"Zaac"});
-const w=Zaac.whats, calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const w=Zaac.whats;
 document.querySelectorAll(".js-whats").forEach(a=>{a.href=w(a.dataset.msg);a.target="_blank";a.rel="noopener"});
 document.getElementById("ano").textContent=new Date().getFullYear();
-if(!WHATSAPP||/^55\d{2}9?0{6,}/.test(WHATSAPP))document.querySelector(".numero").hidden=true;else document.getElementById("num-whats").textContent="+"+WHATSAPP.slice(0,2)+" ("+WHATSAPP.slice(2,4)+") "+WHATSAPP.slice(4,9)+"-"+WHATSAPP.slice(9);
+document.getElementById("num-whats").textContent="("+WHATSAPP.slice(2,4)+") "+WHATSAPP.slice(4,9)+"-"+WHATSAPP.slice(9);
+if(LINKEDIN)document.getElementById("bt-linkedin").href=LINKEDIN;else document.getElementById("recruta").hidden=true;
 
-/* ===== robôs e fundo ===== */
-const roboHero=Zaac.rosto(document.getElementById("rosto-hero"),{segue:true});
-Zaac.rosto(document.getElementById("rosto-chat"),{});
-Zaac.fundo(document.getElementById("fundo"));
-
-/* ===== linha de "boot" e títulos que se decodificam ===== */
+/* ===== formulário curto ===== */
 (function(){
-  const b=document.getElementById("boot"),t="> zaac ligado · 6 tarefas repetidas encontradas no seu dia";
-  if(Zaac.calmo){b.textContent=t}else{let i=0;(function d(){b.textContent=t.slice(0,++i);if(i<t.length)setTimeout(d,22)})()}
-  if(Zaac.calmo||!("IntersectionObserver" in window))return;
-  const G="01<>/_#%";
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-    const nos=[];const w=document.createTreeWalker(e.target,NodeFilter.SHOW_TEXT);while(w.nextNode())nos.push([w.currentNode,w.currentNode.nodeValue]);
-    const t0=performance.now(),T=650;
-    (function f(){const p=Math.min(1,(performance.now()-t0)/T);
-      nos.forEach(([n,o])=>{const k=Math.floor(o.length*p);n.nodeValue=o.slice(0,k)+[...o.slice(k)].map(c=>c===" "?" ":G[Math.random()*G.length|0]).join("")});
-      if(p<1)requestAnimationFrame(f)})();
-  }),{threshold:.6});
-  document.querySelectorAll("main h2").forEach(h=>{h.setAttribute("aria-label",h.textContent);io.observe(h)});
+  const f=document.getElementById("form"),erro=document.getElementById("f-erro");
+  f.addEventListener("submit",e=>{
+    e.preventDefault();erro.hidden=true;
+    if(!f.checkValidity()){erro.textContent="Preencha seu nome, a empresa e o que quer melhorar.";erro.hidden=false;return}
+    const d=new FormData(f);
+    window.open(w("Olá, Adriano! Vim pelo site.\n\nNome: "+d.get("nome")+"\nEmpresa: "+d.get("empresa")+"\nQuero melhorar: "+d.get("servico")),"_blank","noopener");
+  });
 })();
 
-/* ===== abertura: passe as tarefas pro Zaac ===== */
-(function(){
-  const T=[["Responder “qual o preço?” pela 30ª vez",60,"30 clientes respondidos na hora"],["Confirmar os horários de amanhã",25,"Agenda de amanhã confirmada"],
-    ["Cobrar quem esqueceu de pagar",20,"Cobranças enviadas com Pix"],["Lançar as vendas no controle",30,"Vendas lançadas, caixa fechado"],
-    ["Lembrar o cliente de voltar",15,"Lembretes de retorno enviados"],["Montar o resumo do dia",20,"Resumo do dia no seu celular"]];
-  const $=id=>document.getElementById(id),lista=$("tarefas"),log=$("log"),min=$("min"),resta=$("resta"),fim=$("demo-fim"),palco=$("rosto-hero"),tudo=$("tudo");
-  let total=0,feitas=0,mostra=0;
-  function conta(){const de=mostra,ate=total,t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/500);mostra=Math.round(de+(ate-de)*p);min.textContent=mostra+" min";if(p<1)requestAnimationFrame(f)})()}
-  function passa(b,t){
-    if(b.classList.contains("foi"))return;b.classList.add("foi");b.disabled=true;
-    const chega=()=>{feitas++;total+=t[1];if(feitas===1)log.textContent="";log.append(Zaac.el("li",null,t[2]));conta();
-      resta.textContent=T.length-feitas===0?"nenhuma!":(T.length-feitas)+(T.length-feitas===1?" tarefa":" tarefas");
-      palco.classList.remove("come");void palco.offsetWidth;palco.classList.add("come");roboHero.humor("feliz");roboHero.falar(true);
-      setTimeout(()=>{roboHero.falar(false);if(feitas<T.length)roboHero.humor("")},650);
-      if(feitas===T.length){tudo.textContent="Fazer de novo";
-        fim.innerHTML="<b>"+total+" minutos por dia.</b> Em um mês de 22 dias, são <b>"+Math.round(total*22/60)+" horas</b> de volta para atender, vender e descansar.<small>Tempos de exemplo. Faça a conta do seu negócio mais abaixo.</small>";fim.hidden=false}};
-    if(Zaac.calmo||!b.animate){chega();return}
-    const r=b.getBoundingClientRect(),a=palco.getBoundingClientRect(),c=b.cloneNode(true);c.classList.remove("foi");c.classList.add("voa");
-    c.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px";document.body.append(c);
-    const dx=a.left+a.width/2-(r.left+r.width/2),dy=a.top+a.height*.42-(r.top+r.height/2);
-    c.animate([{transform:"none",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) scale(.15)",opacity:.2}],{duration:520,easing:"cubic-bezier(.5,0,.8,.4)"}).onfinish=()=>{c.remove();chega()};
-  }
-  function monta(){lista.textContent="";log.innerHTML='<li class="vazio">Nada ainda. Clique numa tarefa ao lado.</li>';total=feitas=mostra=0;min.textContent="0 min";resta.textContent=T.length+" tarefas";fim.hidden=true;tudo.textContent="Passar tudo de uma vez";roboHero.humor("");
-    T.forEach(t=>{const b=Zaac.el("button","tarefa");b.type="button";b.append(Zaac.el("span",null,t[0]),Zaac.el("small",null,t[1]+" min"));b.onclick=()=>passa(b,t);lista.append(b)})}
-  tudo.onclick=()=>{if(feitas===T.length){monta();return}[...lista.children].filter(b=>!b.classList.contains("foi")).forEach((b,i)=>setTimeout(()=>b.click(),i*260))};
-  monta();
-})();
-
-/* ===== conta do tempo ===== */
-(function(){
-  const $=id=>document.getElementById(id),msg=$("c-msg"),min=$("c-min"),dia=$("c-dia"),val=$("c-val");
-  const robo=Zaac.rosto($("rosto-conta"),{});
-  const rs=n=>"R$ "+Math.round(n).toLocaleString("pt-BR");
-  function calc(){
-    const h=msg.value*min.value*dia.value/60,H=Math.round(h),ano=Math.round(h*12/8),dinheiro=h*val.value;
-    $("o-msg").textContent=msg.value;$("o-min").textContent=min.value;$("o-dia").textContent=dia.value;$("o-val").textContent=rs(val.value);
-    $("c-h").textContent=H;$("c-ano").textContent=ano;$("c-rs").textContent=rs(dinheiro);
-    $("c-fala").textContent=H<8?"Até que está leve! Mas "+H+" horas ainda dão um dia inteiro de folga por mês.":
-      H<25?"Opa! São "+ano+" dias de trabalho por ano repetindo a mesma coisa. Passa pra cá que eu faço.":
-      H<60?"Eita! Isso já é quase um funcionário só pra repetir resposta. Deixa comigo!":
-      "Alerta vermelho! Você está trabalhando como robô. E o robô aqui sou eu!";
-    robo.humor(H<8?"feliz":"");
-    $("c-zap").href=w("Olá, Adriano! Fiz a conta no site: gasto cerca de "+H+" horas por mês com tarefas repetidas ("+msg.value+" por dia, "+min.value+" min cada). Quero ver o que dá para automatizar.");
-  }
-  [msg,min,dia,val].forEach(i=>i.addEventListener("input",calc));calc();
-})();
-
-/* ===== teatro: as cenas ===== */
+/* ===== cenas com bonecos (uma seção só) ===== */
 const FIC="valores fictícios";
 Zaac.teatro(document.getElementById("teatro"),[
  {aba:"Lucro no Mercado Livre",titulo:"Cena 1 · A reunião do resultado",
@@ -920,7 +866,6 @@ Zaac.teatro(document.getElementById("teatro"),[
    {perg:[["Qual anúncio dá prejuízo?","Dois vendem bem e perdem dinheiro a cada venda. Já marquei os dois em vermelho."],["Quanto o ADS consome?","R$ 3.960 no mês. Em três anúncios, o ADS custa mais do que o lucro que traz."],["Qual é o meu preço mínimo?","Calculo o preço mínimo de cada anúncio, para você nunca vender no prejuízo."]]}],
   fim:"<b>Onde entra o lucro:</b> você para de empurrar anúncio que dá prejuízo e coloca o dinheiro no que sobra de verdade. O Zaac ML faz essa conta sozinho, anúncio por anúncio.",
   botoes:[{txt:"Conhecer o Zaac ML",href:ZAAC_ML},{txt:"Tirar uma dúvida",msg:"Olá, Adriano! Vi a cena do Zaac ML no site e quero saber mais."}]},
-
  {aba:"Cliente fora de hora",titulo:"Cena 2 · 21h47, loja fechada",
   a:{nome:"Cliente",camisa:"#c4573b",cabelo:"#3a2414",longo:1},b:{nome:"Dono",camisa:"#4d7a52",cabelo:"#2b1d14"},
   cenario:[{tipo:"porta",x:74}],
@@ -943,43 +888,7 @@ Zaac.teatro(document.getElementById("teatro"),[
    {perg:[["E se for um pedido complicado?","Eu chamo você e já entrego o resumo da conversa pronto."],["Ele fala do meu jeito?","Uso as suas regras, os seus preços e o seu jeito de falar."],["Atende vários ao mesmo tempo?","Quantos chegarem. Ninguém fica na fila."]]}],
   fim:"<b>Onde entra o lucro:</b> quem pergunta fora de hora e recebe resposta marca com você, e não com o vizinho. Você atende quem importa; o repetitivo fica com o robô.",
   botoes:[{txt:"Quero no meu WhatsApp",msg:"Olá, Adriano! Vi a cena do atendimento no site e quero isso no meu WhatsApp."}]},
-
- {aba:"Cadeira vazia",titulo:"Cena 3 · O horário das 14h",
-  a:{nome:"Profissional",camisa:"#7a5cc4",cabelo:"#1c1410",avental:1},b:{nome:"Cliente",camisa:"#c49a3b",cabelo:"#5a3a1c",longo:1},
-  cenario:[{tipo:"cadeira",x:50}],inicio:{a:22},
-  passos:[{diz:"a",t:"14h05... cadê a cliente das 14h?",emo:"?"},
-   {diz:"a",t:"Faltou de novo. E eu recusei dois encaixes para esse horário.",emo:"...",tenso:true},
-   {esc:"Chamar o Zaac"},
-   {entra:"z",x:78},
-   {diz:"z",t:"Comigo, o lembrete sai um dia antes e a cliente confirma com um toque.",feliz:1},
-   {diz:"z",t:"Desmarcou? Na hora eu ofereço a vaga para quem está na lista de espera."},
-   {entra:"b",x:50},
-   {diz:"b",t:"Vi o aviso da vaga e corri para cá!",emo:"!",bom:1,pula:1},
-   {diz:"a",t:"Cadeira cheia de novo!",emo:"!",bom:1,tenso:false,pula:1},
-   {painel:{cab:"Conta de exemplo",linhas:[["Faltas por semana","3"],["Valor do horário","R$ 70"],["Horário vazio custa","R$ 840 por mês","falso2"]],nota:"troque pelos seus números"}},
-   {perg:[["O cliente marca sozinho?","Sim, pelo WhatsApp, sem você parar o que está fazendo."],["E o cliente que sumiu?","Depois de 30 dias eu chamo para voltar. Retorno também é venda."]],quem:"a"}],
-  fim:"<b>Onde entra o lucro:</b> horário vazio não volta. Com lembrete, confirmação e lista de espera, a agenda trabalha cheia sem nenhuma ligação.",
-  botoes:[{txt:"Quero a minha agenda assim",msg:"Olá, Adriano! Vi a cena da agenda no site e quero saber mais."}]},
-
- {aba:"Cobrança sem graça",titulo:"Cena 4 · Aquela mensalidade",
-  a:{nome:"Dono",camisa:"#3b9ac4",cabelo:"#2b1d14"},b:{nome:"Cliente",camisa:"#8a8f3b",cabelo:"#1c1410",oculos:1},
-  inicio:{b:76},
-  passos:[{entra:"a",x:26},
-   {diz:"a",t:"Oi, Pedro... tudo bem? Então... sobre aquela mensalidade...",emo:"...",tenso:true},
-   {diz:"b",t:"Ih, esqueci! Semana que vem eu vejo isso."},
-   {diz:"a",t:"Todo mês é assim. E eu odeio cobrar.",emo:"?"},
-   {esc:"Chamar o Zaac"},
-   {entra:"z",x:50},
-   {diz:"z",t:"Eu não tenho vergonha! No dia do vencimento, mando o lembrete com o Pix pronto.",feliz:1},
-   {diz:"b",t:"Opa, chegou aqui. Pago!",emo:"$",bom:1,pula:1},
-   {diz:"z",t:"Dei baixa. Quem atrasar, eu lembro de novo, com educação.",feliz:1},
-   {emo:"!",quem:"a",bom:1,tenso:false},
-   {painel:{cab:"Mensalidades do mês",linhas:[["Recebido","R$ 4.320","ok"],["A receber","R$ 480"],["Em atraso","R$ 120","falso2"]],nota:FIC}},
-   {perg:[["E se a pessoa não pagar?","Eu lembro de novo e aviso você. A decisão do que fazer continua sua."],["Preciso conferir o extrato?","Não. Pagou, eu dou baixa sozinho."]],quem:"a"}],
-  fim:"<b>Onde entra o lucro:</b> o dinheiro que já é seu entra no dia certo, e você não vira cobrador de ninguém.",
-  botoes:[{txt:"Quero cobrar assim",msg:"Olá, Adriano! Vi a cena da cobrança no site e quero saber mais."}]},
-
- {aba:"Qual planilha?",titulo:"Cena 5 · Quanto sobrou este mês?",
+ {aba:"Qual planilha?",titulo:"Cena 3 · Quanto sobrou este mês?",
   a:{nome:"Dona",camisa:"#c43b7a",cabelo:"#3a2414",longo:1},b:{nome:"Funcionário",camisa:"#3b82c4",cabelo:"#2b1d14"},
   cenario:[{tipo:"papeis",x:50}],inicio:{b:78},
   passos:[{entra:"a",x:22},
@@ -995,220 +904,8 @@ Zaac.teatro(document.getElementById("teatro"),[
    {emo:"",quem:"b",tenso:false,ms:200},
    {perg:[["Faz recibo e contrato?","Preencho sozinho, sem ninguém digitar tudo de novo."],["Dá para ver pelo celular?","Sim. O painel abre no celular, de onde você estiver."],["E o estoque?","Aviso quando estiver na hora de repor."]],quem:"a"}],
   fim:"<b>Onde entra o lucro:</b> quem enxerga o número certo corta o gasto certo. Um sistema do tamanho do seu negócio, sem tela que você não usa.",
-  botoes:[{txt:"Quero um sistema assim",msg:"Olá, Adriano! Vi a cena do sistema sob medida no site e quero saber mais."}]},
-
- {aba:"Em cima da escada",titulo:"Cena 6 · O celular não para",alto:70,
-  a:{nome:"Instalador",camisa:"#d9772b",cabelo:"#1c1410"},b:{nome:"Cliente no WhatsApp",camisa:"#56606e"},
-  cenario:[{tipo:"suporte",x:74,y:176,larg:120},{tipo:"ar",x:74,y:178,larg:120,id:"ar",oculto:1},{tipo:"escada",x:58,larg:98},{tipo:"caixa",x:36,larg:120,id:"caixa"}],inicio:{a:16},
-  passos:[{diz:"a",t:"Escada pronta, ar na caixa. Hoje eu termino cedo!",emo:"!",bom:1},
-   {vai:"a",x:58,ms:1100},{sobe:70,quem:"a"},
-   {emo:"bzz",quem:"a",ms:900},{diz:"b",t:"Oi! Quanto fica a instalação de um 12.000 BTUs?"},
-   {sobe:0,quem:"a"},{diz:"a",t:"A partir de R$ 450. Já te mando os detalhes!"},
-   {sobe:70,quem:"a"},
-   {emo:"bzz",quem:"a",ms:900},{diz:"b",t:"Você atende no sábado?"},
-   {sobe:0,quem:"a"},{diz:"a",t:"Atendo sim...",emo:"...",tenso:true},
-   {sobe:70,quem:"a"},
-   {emo:"bzz",quem:"a",ms:900},{diz:"b",t:"Faz limpeza também? Qual o valor?"},
-   {sobe:0,quem:"a"},{diz:"a",t:"Não aguento maaaais!",emo:"!!!",tenso:true,pula:1},
-   {esc:"Chamar o Zaac"},
-   {entra:"z",x:28},
-   {diz:"z",t:"Pode subir tranquilo. O celular agora é comigo.",feliz:1},
-   {emo:"",quem:"a",tenso:false,ms:200},{sobe:70,quem:"a"},
-   {diz:"b",t:"Quanto fica a instalação?"},
-   {diz:"z",t:"A partir de R$ 450. Quer que eu já veja um horário para você?",feliz:1},
-   {diz:"b",t:"Quero! Sábado de manhã?"},
-   {diz:"z",t:"Sábado, 9h. Agendado e confirmado!",feliz:1},
-   {mostra:"ar",some:"caixa",ms:700},{emo:"!",quem:"a",bom:1,ms:600},
-   {sobe:0,quem:"a"},
-   {diz:"a",t:"Instalei sem descer nenhuma vez. E o sábado já está agendado!",emo:"!",bom:1,tenso:false,pula:1},
-   {painel:{cab:"Conta de exemplo",linhas:[["Interrupções por dia","12"],["Minutos perdidos em cada uma","5"],["Tempo parado por dia","1 hora"],["Tempo parado no mês","22 horas","falso2"]],nota:"troque pelos seus números"}},
-   {perg:[["E se pedirem desconto?","Sigo a sua regra. Fora dela, eu te aviso e a decisão é sua."],["Ele manda o orçamento?","Mando com os seus preços e já ofereço um horário."],["E se for urgência?","Urgência eu te chamo na hora, com o resumo da conversa pronto."]],quem:"a"}],
-  fim:"<b>Onde entra o lucro:</b> o serviço termina mais cedo e nenhum cliente fica sem resposta. Você ganha no que faz e não perde quem perguntou enquanto você estava com a mão ocupada.",
-  botoes:[{txt:"Quero trabalhar sem interrupção",msg:"Olá, Adriano! Vi a cena do instalador no site e quero o Zaac respondendo meu WhatsApp enquanto eu trabalho."}]}
+  botoes:[{txt:"Quero um sistema assim",msg:"Olá, Adriano! Vi a cena do sistema sob medida no site e quero saber mais."}]}
 ]);
-
-/* ===== contato ===== */
-(function(){
-  const f=document.getElementById("form"),bt=document.getElementById("f-enviar"),erro=document.getElementById("f-erro");
-  const monta=()=>{const d=new FormData(f);bt.href=w("Olá, Adriano! Vim pelo site.\n\nNome: "+(d.get("nome")||"")+"\nNegócio: "+(d.get("negocio")||"")+"\nQuero resolver: "+(d.get("servico")||"")+(d.get("detalhe")?"\nDetalhe: "+d.get("detalhe"):""))};
-  f.addEventListener("input",monta);f.addEventListener("submit",e=>{e.preventDefault();bt.click()});monta();
-  bt.addEventListener("click",e=>{erro.hidden=true;if(!f.checkValidity()){e.preventDefault();erro.textContent="Preencha seu nome, o tipo de negócio e o que quer resolver.";erro.hidden=false;f.reportValidity()}});
-})();
-
-/* ===== Serve para o meu negócio? ===== */
-const norm=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const GRUPOS=[
- {k:["mercado livre","marketplace","shopee","e-commerce","ecommerce","loja virtual","amazon"],itens:[["Zaac ML","lucro real por anúncio, ADS, custos e DRE"],["Atendimento","respostas rápidas para os compradores"],["Fotos e anúncios","no padrão do marketplace"],["Painel de resultados","vendas e lucro no celular"]],zaac:true},
- {k:["medicina do trabalho","saude ocupacional","aso","exame admissional"],itens:[["Agendamento de exames","com confirmação e lembrete"],["Prazos dos exames periódicos","por empresa cliente"],["Dados do ASO organizados","para conferência e assinatura do médico"],["Atendimento no WhatsApp","para empresas e trabalhadores"]]},
- {k:["seguranca do trabalho","sst","tecnico de seguranca","epi"],itens:[["Vistorias pelo celular","com fotos e checklist"],["Relatórios prontos","com registro fotográfico"],["Controle de prazos","treinamentos, documentos e pendências"],["Documentos automáticos","modelos preenchidos sozinhos"]]},
- {k:["veterin","pet","banho e tosa","agropet","canil"],itens:[["Agenda de consultas, banho e tosa","o tutor marca pelo WhatsApp"],["Lembrete de vacina e vermífugo","no dia certo"],["Retorno e pós-atendimento","mensagem automática"],["Estoque de rações e produtos","com aviso de reposição"]]},
- {k:["clinica","dentist","odonto","medic","fisio","psicolog","nutri","laborat","fono","consultorio","quiropra","pilates"],itens:[["Agendamento pelo WhatsApp","com confirmação e lembrete"],["Menos faltas","lembrete no dia anterior"],["Retorno do paciente","ex.: “faz 6 meses da sua limpeza”"],["Avaliações no Google","depois do atendimento"]]},
- {k:["salao","barbear","manicure","cabelei","estetica","sobrancelha","tatu","tattoo","maquiag","depila","spa","unha","beleza","nail","podolog","massag","cilios","lash","micropigment","trancista"],itens:[["Agenda online","o cliente marca sozinho"],["Lembrete e confirmação","menos horário vazio"],["Retorno e fidelidade","“já faz 30 dias do seu corte”"],["Instagram planejado","posts e vídeos da semana"]]},
- {k:["lava jato","lava-jato","lava rapido","lavagem","estetica automotiva","polimento","martelinho","higienizacao"],itens:[["Agenda de lavagem","o cliente marca pelo WhatsApp"],["Aviso de “carro pronto”","na hora certa"],["Retorno do cliente","“faz 15 dias da última lavagem”"],["Plano mensal com cobrança","lembrete com Pix"],["Antes e depois no Instagram","fotos e vídeos dos serviços"]]},
- {k:["oficina","mecanic","funilaria","borrachar","auto center","autopecas","moto","eletrica automotiva"],itens:[["Ordem de serviço","organizada por cliente e carro"],["Aviso de “carro pronto”","pelo WhatsApp"],["Lembrete de revisão","por tempo ou quilometragem"],["Orçamento automático","enviado na hora"]]},
- {k:["restaurante","lanchonete","pizzar","hamburg","padaria","doceria","confeitar","acai","marmit","bar ","cafeteria","sorveter","delivery","churrasc","sushi","comida","pastel","japones","temaki","poke","espetinho","salgad","bolo","quentinha","food truck","adega","cervejaria","hot dog","cachorro quente","tapioca","crepe"],itens:[["Cardápio digital","com pedido direto no WhatsApp"],["Atendimento automático","horário, cardápio e entrega"],["Promoções para clientes","trazer de volta quem sumiu"],["Avaliações no Google","depois do pedido"]]},
- {k:["imobili","corretor","imovel","imoveis","loteamento","construtora","incorporad"],itens:[["Atendimento de interessados","resposta na hora, até à noite"],["Agenda de visitas","com confirmação"],["Vídeos dos imóveis","inclusive com drone"],["Cadastro de clientes","quem procura o quê"]]},
- {k:["advoga","juridic","contab","contador","arquitet","engenh","escritorio","despachante","consultoria","seguro","corretora de seguro"],itens:[["Triagem no WhatsApp","entende o caso antes da reunião"],["Agenda de reuniões","com lembrete"],["Coleta de documentos","o cliente envia pelo WhatsApp"],["Cobrança de honorários","lembrete com Pix"]]},
- {k:["academia","personal","escola","curso","idioma","autoescola","auto escola","crossfit","danca","natacao","luta","reforco","aula"],itens:[["Matrícula e atendimento","pelo WhatsApp"],["Cobrança de mensalidade","lembrete com Pix"],["Aviso de aulas e horários","para os alunos"],["Instagram planejado","para atrair novas turmas"]]},
- {k:["personaliz","copo","caneca","camiseta","sublima","serigraf","estampa","brinde","lembranc","topo de bolo","convite","papelaria personal","corte a laser","gravacao","impressao 3d","bordado","chaveiro personal","squeeze","garrafa personal","kit festa"],itens:[["Atendimento automático no WhatsApp","preço, modelos, quantidade e prazo na hora"],["Orçamento por quantidade","o cliente escolhe e recebe o valor"],["Aprovação da arte","pelo WhatsApp, com registro"],["Catálogo com pedido no WhatsApp","quem vem do Instagram já pede"],["Instagram planejado","fotos e vídeos dos produtos"]]},
- {k:["comunicacao visual","adesiv","envelopa","plotag","grafica","letreiro","fachada","banner","placa","impressao digital","totem","luminoso","outdoor","sinalizacao"],itens:[["Orçamento automático","o cliente manda medidas e fotos pelo WhatsApp"],["Aprovação da arte","pelo WhatsApp, com registro"],["Agenda de instalação","aplicação em geladeira, parede, carro ou fachada"],["Vídeos de antes e depois","para o Instagram"],["Cobrança de sinal com Pix","e lembrete do saldo"]]},
- {k:["pintor","pintura","pedreiro","construtor","empreiteir","reforma","eletricista","encanador","gesso","drywall","marcenar","marceneiro","serralher","vidrac","vidraceiro","telhad","calha","piso","porcelanato","ar condicionado","refrigerac","instalador","marido de aluguel","jardin","paisag","piscina","dedetiz","limpeza","diarista","faxin","chaveiro","montador","energia solar","solar","obra"],itens:[["Orçamento rápido","o cliente manda fotos e medidas pelo WhatsApp"],["Agenda de visitas e serviços","com confirmação"],["Cobrança de sinal e saldo","lembrete com Pix"],["Portfólio de antes e depois","no Instagram e no site"],["Avaliações no Google","depois do serviço"]]},
- {k:["salao de festa","casa de festa","fotograf","videomaker","filmag","drone","designer","social media","cerimonial","buffet","dj","festa","decorac","evento","banda","musico","freela","freelanc","motorista","frete","mudanc","carreto","entregador","motoboy","cuidador","baba","costur","ajuste de roupa","tradutor","redator","consultor"],itens:[["Orçamento e agenda pelo WhatsApp","responde até quando você está trabalhando"],["Contrato e recibo automáticos","sem digitar tudo de novo"],["Cobrança de sinal e saldo","lembrete com Pix"],["Divulgação no Instagram","posts e vídeos planejados"],["Pedido de indicação","clientes satisfeitos indicam você"]]},
- {k:["fabrica","industria","moveleir","estofad","colchoar","metalurg","carroceria","reboque","confecc","distribuidor","atacad","represent","fornecedor"],itens:[["Catálogo digital para lojistas","com pedido pelo WhatsApp"],["Atendimento a revendedores","preço, prazo e disponibilidade"],["Controle de pedidos","do pedido à entrega"],["Relatório de vendas","por cliente, produto e região"],["Fotos e anúncios","para Mercado Livre e redes"]]},
- {k:["agro","fazenda","sitio","produtor rural","granja","avicult","gado","leite","cana de acucar","canavial","laranja","citros","pecuar","haras","galinha","ovos caipira","porco","suino","piscicult","criacao de"],itens:[["Controle financeiro da propriedade","custos e receitas por safra ou lote"],["Lembretes de prazos","insumos, manejo e entregas"],["Pedidos de clientes pelo WhatsApp","com lista de produtos e preços"],["Painel de resultados","simples de ver no celular"]]},
- {k:["horta","hortifruti","verdura","legume","hortalica","organico","feira","feirante","fruta","quitanda","sacolao","cesta de"],itens:[["Pedidos pelo WhatsApp","com a lista do que tem na semana"],["Entregas organizadas","por dia e por bairro"],["Cobrança com Pix","e controle de quem está devendo"],["Controle de vendas e custos","quanto entrou e quanto sobrou"],["Divulgação no Status e no Instagram","fotos da colheita e ofertas"]]},
- {k:["juju","geladinho","sacole","dindin","chup chup","brigadeir","trufa","brownie","bolo de pote","doce","docinho","pao caseiro","pao de mel","ovo de pascoa","ovos de pascoa","artesanal","caseir","encomenda","cone trufado","bombom"],itens:[["Pedidos e encomendas pelo WhatsApp","sabor, quantidade e data"],["Catálogo de sabores com preço","o cliente escolhe e já pede"],["Controle de produção e estoque","o que fazer e o que ainda tem"],["Cobrança com Pix","e controle do fiado"],["Divulgação no Status e no Instagram","novidades e promoções"]]},
- {k:["conserto","consertar","assistencia tecnica","assistencia","manutencao","reparo","tecnico em","tecnico de","conserto de celular"],itens:[["Orçamento pelo WhatsApp","o cliente manda foto do problema"],["Ordem de serviço","cada aparelho com status"],["Aviso de “pronto para retirar”","automático"],["Garantia e retorno","lembrete e histórico do cliente"]]},
- {k:["loja","chinel","roupa","calcad","sapat","boutique","moda","papelar","otica","farmac","material de constru","movei","mercad","presente","cosmet","perfum","joia","acessor","bijou","utilidade","brinquedo","eletron","celular","informatica","bicicl","floricult","casa de","agropecu","casa de racao"],itens:[["Catálogo com pedido no WhatsApp","o cliente escolhe e já pede"],["Atendimento automático","preço, tamanho e disponibilidade"],["Controle de estoque","com aviso do que vai acabar"],["Cobrança e crediário","lembrete de pagamento"],["Retorno de clientes","novidades para quem já comprou"]]}
-];
-const PADRAO=[["Atendimento no WhatsApp","respostas na hora, até fora do horário"],["Agenda ou pedidos","organizados num lugar só"],["Cobrança automática","lembrete com Pix"],["Financeiro simples","entradas, saídas e resumo do mês"],["Instagram planejado","posts e vídeos da semana"]];
-function limparFrase(x){
-  let t=" "+x.toLowerCase().replace(/[.!?,;]+/g," ").replace(/\s+/g," ").trim()+" ";
-  const ini=[/^ (ola|oi|bom dia|boa tarde|boa noite) /,/^ (eu )?(sou|tenho|tem|vendo|faco|faço|fabrico|produzo|crio|cuido de|mexo com|atuo com|atuo na|atuo no|trabalho com|trabalho de|trabalho na|trabalho no|presto servico de|presto serviço de|presto servicos de|presto serviços de|ofereco|ofereço|dou aula de|dou aulas de|conserto|monto|instalo|aplico|preparo|cozinho|revendo|alugo) /,/^ (meu|minha|o meu|a minha) (negocio|negócio|empresa|loja|trabalho|ramo) (e|é|eh) (de |com |na |no )?/,/^ (um|uma|uns|umas|o|a|os|as) /,/^ (loja|empresa|negocio|negócio) (de|do|da) /];
-  for(let r=0;r<3;r++) ini.forEach(re=>{t=t.replace(re," ")});
-  t=t.trim();
-  if(/^(conserto|monto|instalo|aplico)$/.test(t)) return "";
-  const verbo=x.toLowerCase().match(/\b(conserto|monto|instalo|aplico|dou aula de|dou aulas de)\b/);
-  if(verbo&&t) t=(verbo[1].startsWith("dou")?"aulas de ":verbo[1]==="conserto"?"conserto de ":verbo[1]==="monto"?"montagem de ":verbo[1]==="instalo"?"instalação de ":"aplicação de ")+t;
-  return t.charAt(0).toUpperCase()+t.slice(1);
-}
-/* ===== Assistente (conversa guiada) ===== */
-const ASSISTENTE_URL=""; /* TROCAR pelo endereço do servidor na Railway, ex.: "https://assistente-site-production.up.railway.app" (sem / no fim) */
-const MAX_PERGUNTAS=3;
-const msgs=document.getElementById("msgs"), base=document.getElementById("base");
-const S={nome:"",hist:[],perguntas:0,local:!ASSISTENTE_URL,zaac:false};
-const EXEMPLOS=[["Clínica","Tenho uma clínica e quero "],["Salão / manicure","Tenho um salão e quero "],["Pet shop","Tenho um pet shop e quero "],["Oficina","Tenho uma oficina e quero "],["Loja","Tenho uma loja de roupas e quero "],["Comida","Vendo açaí e lanches e quero "],["Pintor / obras","Sou pintor e quero "],["Comunicação visual","Trabalho com adesivos e fachadas e quero "],["Fábrica","Tenho uma fábrica de móveis e quero "],["Mercado Livre","Vendo no Mercado Livre e quero "]];
-
-function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function rolar(){msgs.scrollTop=msgs.scrollHeight}
-function fala(texto,quem){const m=el("div","cm "+(quem||"bot"),texto);msgs.append(m);rolar();return m}
-function digitando(){const m=el("div","cm bot digitando");m.setAttribute("aria-label","digitando");m.append(el("i"),el("i"),el("i"));msgs.append(m);rolar();return m}
-const espera=ms=>new Promise(r=>setTimeout(r,ms));
-function limparBase(){base.textContent=""}
-function botao(txt,cls,fn){const b=el("button","bt "+cls,txt);b.type="button";b.addEventListener("click",fn);return b}
-function linkWhats(txt,msg){const a=el("a","bt bt-w",txt);a.href=w(msg);a.target="_blank";a.rel="noopener";return a}
-function resumo(){const d=S.hist.filter(h=>h.papel==="visitante").map(h=>h.texto).join(" / ");return "Olá, Adriano! Sou "+(S.nome||"visitante")+" e vim pelo assistente do site.\n\nMeu negócio: "+d.slice(0,600)}
-
-/* etapa 1: nome */
-function pedirNome(){
-  limparBase();
-  const f=el("form");f.autocomplete="off";
-  const i=el("input");i.type="text";i.maxLength=40;i.placeholder="Seu nome";i.setAttribute("aria-label","Seu nome");i.required=true;
-  f.append(i,botao("Enviar","bt-f",()=>f.requestSubmit()));
-  f.addEventListener("submit",async e=>{e.preventDefault();const n=i.value.trim().replace(/\s+/g," ");if(!n)return;
-    S.nome=n.split(" ")[0].charAt(0).toUpperCase()+n.split(" ")[0].slice(1);fala(n,"eu");limparBase();
-    const d=digitando();await espera(600);d.remove();
-    fala("Prazer, "+S.nome+"! Me conta resumidamente o seu negócio e o que você gostaria de controlar ou automatizar.");
-    pedirNegocio(true)});
-  base.append(f);
-}
-
-/* etapa 2: negócio (e perguntas seguintes) */
-function pedirNegocio(primeira){
-  limparBase();
-  if(primeira){const at=el("div","atalhos");at.setAttribute("aria-label","Exemplos para começar");
-    EXEMPLOS.forEach(([r,t])=>at.append(Object.assign(el("button",null,r),{type:"button",onclick:()=>{ta.value=t;ta.focus();ta.setSelectionRange(t.length,t.length)}})));
-    base.append(at)}
-  const f=el("form");f.autocomplete="off";
-  const ta=el("textarea");ta.rows=3;ta.maxLength=800;ta.required=true;ta.setAttribute("aria-label","Seu negócio e o que você quer controlar");
-  ta.placeholder=primeira?"Ex.: tenho uma horta, vendo alface por encomenda e quero controlar pedidos, quem pagou e o lucro do mês":"Sua pergunta";
-  ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
-  f.append(ta,botao("Enviar","bt-f",()=>f.requestSubmit()));
-  f.addEventListener("submit",e=>{e.preventDefault();const t=ta.value.trim();if(t.length<3)return;enviarPergunta(t)});
-  const nota=el("p","nota","Quem responde é uma IA, só para te dar ideias. Não escreva senhas nem dados pessoais.");
-  base.append(f,nota);if(S.pre){ta.value=S.pre;S.pre=""}
-}
-
-async function enviarPergunta(texto){
-  fala(texto,"eu");limparBase();S.perguntas++;
-  S.hist.push({papel:"visitante",texto});
-  const d=digitando();let resposta="";
-  if(!S.local){
-    try{
-      const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),28000);
-      const r=await fetch(ASSISTENTE_URL+"/conversa",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:S.nome,historico:S.hist,site:""}),signal:ctrl.signal});
-      clearTimeout(t);
-      const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.resposta) resposta=j.resposta.replace(/\*\*/g,"").replace(/^#+\s*/gm,"").trim();
-    }catch(e){}
-    if(!resposta) S.local=true;
-  }
-  if(!resposta){await espera(900);resposta=respostaLocal(S.hist.filter(h=>h.papel==="visitante").map(h=>h.texto).join(" "))}
-  d.remove();fala(resposta);
-  S.hist.push({papel:"assistente",texto:resposta});
-  perguntarSeGostou();
-}
-
-/* reserva: resposta montada no próprio site (sem IA) */
-function respostaLocal(txt){
-  const t=limparFrase(txt)||txt;
-  const n=" "+norm(txt+" "+t).replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ")+" ";
-  let g=null,melhor=0;
-  GRUPOS.forEach(gr=>gr.k.forEach(k=>{const kk=norm(k).trim();if(kk.length>melhor&&n.includes(" "+kk)){melhor=kk.length;g=gr}}));
-  const itens=g?g.itens:PADRAO;S.zaac=!!(g&&g.zaac);
-  return "Dá sim, "+S.nome+"! Pelo que você contou, dá para fazer:\n"+itens.map(([a,b])=>"• "+a+": "+b).join("\n")+"\n\nE muito mais, conforme o que o seu negócio precisa. O Adriano confirma tudo com você numa conversa rápida.\n\nGostou da ideia?";
-}
-
-/* etapa 3: gostou? */
-function perguntarSeGostou(){
-  limparBase();
-  const o=el("div","opcoes");
-  o.append(botao("Sim, gostei!","bt-f",gostou),botao("Não, obrigado","bt-l",naoGostou));
-  if(S.perguntas<MAX_PERGUNTAS) o.append(botao("Tenho outra dúvida","bt-l",()=>{fala("Pode perguntar, "+S.nome+"!");pedirNegocio(false)}));
-  if(S.zaac){const z=el("a","bt bt-l","Conhecer o Zaac ML");z.href=ZAAC_ML;o.append(z)}
-  base.append(o);
-}
-
-function naoGostou(){
-  fala("Não, obrigado","eu");limparBase();
-  fala("Tudo bem, "+S.nome+"! Pode seguir com as suas ideias. Se quiser trocar uma ideia depois, é só me chamar no WhatsApp.");
-  const o=el("div","opcoes");
-  o.append(linkWhats("Falar no WhatsApp",resumo()),botao("Recomeçar","bt-l",recomecar));
-  base.append(o);
-}
-
-function gostou(){
-  fala("Sim, gostei!","eu");limparBase();
-  fala("Perfeito, "+S.nome+"! Então você já faz parte do nosso time de automação 🚀\nDeixe o seu WhatsApp que o Adriano te chama para entender o seu caso.");
-  const f=el("form","coluna");f.autocomplete="on";f.noValidate=true;
-  const linha=el("div");linha.style.cssText="display:flex;gap:8px";
-  const tel=el("input");tel.type="tel";tel.inputMode="tel";tel.autocomplete="tel";tel.placeholder="(17) 99999-9999";tel.maxLength=16;tel.setAttribute("aria-label","Seu WhatsApp com DDD");
-  tel.addEventListener("input",()=>{const d=tel.value.replace(/\D/g,"").slice(0,11);tel.value=d.length>6?"("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4):d.length>2?"("+d.slice(0,2)+") "+d.slice(2):d});
-  linha.append(tel,botao("Enviar","bt-f",()=>f.requestSubmit()));
-  const lb=el("label","ok");const ck=el("input");ck.type="checkbox";
-  lb.append(ck,el("span",null,"Autorizo o Adriano a me chamar no WhatsApp sobre este assunto. Meus dados não são compartilhados com ninguém."));
-  const arm=el("input","armadilha");arm.tabIndex=-1;arm.autocomplete="off";arm.setAttribute("aria-hidden","true");arm.name="site";
-  const erro=el("p","erro");erro.setAttribute("role","alert");
-  const ou=el("div","opcoes");ou.append(linkWhats("Prefiro chamar agora no WhatsApp",resumo()));
-  f.append(linha,lb,arm,erro,ou);
-  f.addEventListener("submit",async e=>{e.preventDefault();erro.textContent="";
-    const d=tel.value.replace(/\D/g,"");
-    if(d.length<10){erro.textContent="Digite o WhatsApp com DDD, ex.: (17) 99999-9999.";tel.focus();return}
-    if(!ck.checked){erro.textContent="Marque a autorização para o Adriano poder te chamar.";ck.focus();return}
-    const env=f.querySelector(".bt-f");env.disabled=true;env.textContent="Enviando…";
-    let ok=false;
-    if(ASSISTENTE_URL){try{const r=await fetch(ASSISTENTE_URL+"/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:S.nome,telefone:d,consentimento:true,historico:S.hist,site:arm.value})});ok=r.ok}catch(e){}}
-    fala(tel.value,"eu");limparBase();
-    if(ok){
-      fala("Recebido, "+S.nome+"! O Adriano vai te chamar no WhatsApp "+tel.value+" em breve. Se tiver pressa, pode chamar agora também.");
-      const o=el("div","opcoes");o.append(linkWhats("Chamar agora no WhatsApp",resumo()));base.append(o);
-    }else{
-      fala("Para não te deixar esperando, toque no botão abaixo e envie a mensagem que já está pronta. O Adriano responde por lá.");
-      const o=el("div","opcoes");o.append(linkWhats("Enviar no WhatsApp",resumo()+"\n\nMeu WhatsApp: "+tel.value));base.append(o);
-    }
-  });
-  base.append(f);tel.focus({preventScroll:true});
-}
-
-function recomecar(){msgs.textContent="";Object.assign(S,{nome:"",hist:[],perguntas:0,zaac:false});iniciar()}
-function iniciar(){fala("Oi! Eu sou o Zaac, o robô do Adriano. Em poucos segundos te mostro o que dá para automatizar no seu negócio.\nQual é o seu nome?");pedirNome()}
-iniciar();
-
-
-(function(){const segs=document.getElementById("segs");EXEMPLOS.forEach(([r,t])=>{const b=el("button",null,r);b.type="button";
-  b.addEventListener("click",()=>{const ta=base.querySelector("textarea");if(ta){ta.value=t;ta.focus();ta.setSelectionRange(t.length,t.length)}else{S.pre=t;const i=base.querySelector("input");if(i)i.focus()}});segs.append(b)})})();
-
 </script>
-<!--/BODY-->
 </body>
 </html>
