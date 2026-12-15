@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pasta SST em dia | Ninguém barrado na portaria por exame vencido</title>
+<meta name="description" content="O Zaac avisa 15 dias antes de vencer o ASO e os certificados de NR da sua equipe, direto no WhatsApp. Nenhum funcionário barrado na portaria da obra.">
+<meta property="og:title" content="Pasta SST em dia | Ninguém barrado na portaria">
+<meta property="og:description" content="Aviso no WhatsApp 15 dias antes de vencer o ASO e as NRs da equipe. Veja a cena.">
+<meta property="og:url" content="https://www.adrianonovais.com.br/sst/">
+<meta property="og:image" content="https://www.adrianonovais.com.br/foto-adriano.jpg">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --tinta:#0b1f3a;--chapa:#10294b;--chapa-2:#16355f;--linha:#28497a;--papel:#f1f5fb;--nevoa:#a9bad3;
+  --humano:#ffc61a;--humano-claro:#ffe08a;--maquina:#2fd68a;--whats:#25d366;--erro:#ff7a7a;
+  --f-maquina:'Chakra Petch','Trebuchet MS','Segoe UI',sans-serif;--f-texto:'Figtree','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f-texto);font-size:17px;line-height:1.55;color:var(--papel);background:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--humano);outline-offset:3px}
+.wrap{width:min(1080px,100%);margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.faixa{height:8px;background:repeating-linear-gradient(-45deg,var(--humano) 0 14px,var(--tinta) 14px 28px)}
+header.topo{padding:18px 0 6px}
+header.topo a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 .9rem/1 var(--f-maquina);color:var(--nevoa)}
+header.topo img{width:34px;height:34px}
+.intro{padding:26px 0 22px}
+.rotulo{display:inline-block;font:700 .78rem/1 var(--f-maquina);letter-spacing:.08em;text-transform:uppercase;color:var(--humano);margin-bottom:12px}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.intro p{color:var(--nevoa);font-size:1.06rem;max-width:62ch;margin-top:12px}
+main{padding-bottom:60px}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 .98rem/1.2 var(--f-maquina);padding:13px 22px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.bt:hover{transform:translateY(-2px)}
+.bt svg{width:20px;height:20px;flex:none}
+.bt-w{background:var(--whats);color:#052e14}
+.bt-l{background:var(--chapa-2);color:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha)}
+
+/* ===== rosto do robô ===== */
+.rosto{display:block;width:100%;height:auto;overflow:visible}
+.rosto .cabeca{animation:flutua 5s ease-in-out infinite}
+.rosto .olho{transform-box:fill-box;transform-origin:center;transition:transform .08s,opacity .15s}
+.rosto.pisca .olho{transform:scaleY(.08)}
+.rosto .arco{opacity:0;transition:opacity .15s}
+.rosto.feliz .olho{opacity:0}.rosto.feliz .arco{opacity:1}
+.rosto .antena-luz{animation:pulsa 1.8s ease-in-out infinite}
+.rosto .nucleo{animation:pulsa 2.4s ease-in-out infinite}
+.rosto .barras{opacity:0;transition:opacity .12s}
+.rosto.falando .barras{opacity:1}.rosto.falando .sorriso{opacity:0}
+.rosto .led{transform-box:fill-box;transform-origin:center;transform:scaleY(.14)}
+.rosto.falando .led{animation:led .3s ease-in-out infinite alternate}
+.rosto.falando .led:nth-child(2n){animation-duration:.22s}.rosto.falando .led:nth-child(3n){animation-duration:.4s}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulsa{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes led{from{transform:scaleY(.14)}to{transform:scaleY(1)}}
+
+/* ===== teatro ===== */
+.teatro{display:grid;gap:14px}
+.palco{position:relative;height:clamp(560px,52vw,620px);overflow:hidden;border:1px solid var(--linha);
+  background:linear-gradient(180deg,#0c2342 0,#123058 85%,#0a1b33 85%,#0a1b33 100%);transition:height .25s}
+.palco::before{content:"";position:absolute;inset:0 0 15% 0;background-image:linear-gradient(rgba(63,230,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(63,230,212,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.palco::after{content:"";position:absolute;left:0;right:0;bottom:15%;height:1px;background:rgba(63,230,212,.35)}
+.palco.obra{background:linear-gradient(180deg,#0f2747 0,#17375f 85%,#3a2f22 85%,#2c2419 100%)}
+.palco.obra::after{background:rgba(255,198,26,.35)}
+.palco-titulo{position:absolute;left:14px;top:12px;font:600 .82rem/1 var(--f-maquina);color:var(--nevoa);z-index:6}
+.falas{position:absolute;top:38px;left:14px;right:14px;bottom:calc(15% + clamp(170px,19vw,215px));display:flex;flex-direction:column;justify-content:flex-end;gap:8px;z-index:8}
+.balao{max-width:min(78%,440px);padding:10px 14px;border-radius:14px;font-weight:500;line-height:1.35;font-size:clamp(.92rem,1.5vw,1.04rem);background:var(--chapa-2);border:1px solid var(--linha);animation:balao .3s cubic-bezier(.2,1.4,.4,1) both}
+.balao small{display:block;font:600 .72rem/1 var(--f-maquina);color:var(--nevoa);margin-bottom:5px}
+.balao.esq{align-self:flex-start;border-bottom-left-radius:3px}
+.balao.dir{align-self:flex-end;border-bottom-right-radius:3px;background:#1f2835}
+.balao.meio{align-self:center}
+.balao.z{border-color:var(--maquina);background:#0b2a2b}
+.balao.z small{color:var(--maquina)}
+.balao.fone{border-style:dashed}
+.balao.velho{opacity:.45}
+@keyframes balao{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.v-linhas{align-self:center;width:min(100%,440px);display:grid;background:#0b1118;border:1px solid var(--maquina);padding:6px 16px;animation:balao .3s both}
+.v-linhas.ruim{border-color:var(--erro)}
+.v-linhas div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:.95rem;border-bottom:1px dashed var(--linha);opacity:0;animation:entra .35s both;animation-delay:var(--d,0s)}
+.v-linhas div:last-child{border-bottom:0}
+.v-linhas .pcab{font:600 .8rem/1.2 var(--f-maquina);color:var(--maquina);border-bottom:1px solid var(--linha)}
+.v-linhas.ruim .pcab{color:var(--erro)}
+.v-linhas .pcab small{font:400 .74rem/1.2 var(--f-texto);color:var(--nevoa);text-align:right}
+.v-linhas b{font-family:var(--f-maquina);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v-linhas .ok{color:var(--maquina);font-weight:700}
+.v-linhas .alerta{color:var(--humano-claro)}
+.v-linhas .ruim{color:var(--erro);font-weight:700}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+.ator{position:absolute;bottom:calc(15% - 14px);width:clamp(66px,8.6vw,96px);transform:translateX(-50%);transition:left 1.25s linear;z-index:3}
+.ator .boneco{display:block;width:100%;height:auto;overflow:visible}
+.ator .nome{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:16px;font:600 .72rem/1 var(--f-maquina);color:var(--nevoa);white-space:nowrap}
+.ator.z{width:clamp(80px,9vw,100px);bottom:calc(15% - 4px);transition:left 1s cubic-bezier(.2,.9,.3,1)}
+.ator.z .rodas{display:flex;justify-content:space-around;margin:-5px 16% 0}
+.ator.z .rodas i{width:16px;height:16px;border-radius:50%;background:#04070b;border:3px solid #55677a}
+.ator.z.andando .rodas i{animation:roda .4s linear infinite;border-style:dashed}
+.ator.vira .boneco{transform:scaleX(-1)}
+.boneco .perna,.boneco .braco{transform-box:fill-box;transform-origin:50% 6%;transition:transform .35s}
+.ator.andando .pe,.ator.andando .bd{animation:passo .36s ease-in-out infinite alternate}
+.ator.andando .pd,.ator.andando .be{animation:passo .36s ease-in-out infinite alternate-reverse}
+.ator.andando .boneco{animation:quica .36s ease-in-out infinite alternate}
+.ator.fala .boneco{animation:quica .22s ease-in-out 3 alternate}
+.ator.pula .boneco{animation:pula .5s ease-out 2}
+.ator.vira.fala .boneco,.ator.vira.andando .boneco{animation:none}
+.boneco .boca-t{opacity:0}.ator.tenso .boca-t{opacity:1}.ator.tenso .boca-f{opacity:0}
+.boneco .fone{opacity:0}
+.ator.telefone .bd{transform:rotate(-155deg)}
+.ator.telefone .fone{opacity:1}
+.ator.muque .be{transform:rotate(130deg)}
+.ator.muque .bd{transform:rotate(-130deg)}
+.ator.cata .be{animation:cata .3s ease-in-out infinite alternate}
+.ator.cata .bd{animation:cata .3s ease-in-out infinite alternate-reverse}
+.ator.cata .boneco{animation:quica .3s ease-in-out infinite alternate}
+@keyframes cata{from{transform:rotate(-40deg)}to{transform:rotate(-95deg)}}
+@keyframes passo{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes quica{to{transform:translateY(-4px)}}
+@keyframes pula{50%{transform:translateY(-16px)}}
+@keyframes roda{to{transform:rotate(360deg)}}
+.emo{position:absolute;left:50%;bottom:100%;transform:translate(-50%,6px);min-width:30px;height:30px;padding:0 8px;border-radius:15px;display:grid;place-items:center;font:700 1rem/1 var(--f-maquina);background:var(--humano);color:#2a1503;animation:balao .3s cubic-bezier(.2,1.6,.4,1) both;white-space:nowrap;z-index:2}
+.emo:empty{display:none}
+.emo.bom{background:var(--maquina);color:#04201c}
+.emo.treme{background:var(--erro);color:#2a0606;animation:treme .12s linear infinite}
+@keyframes treme{0%{transform:translate(-54%,6px) rotate(-6deg)}50%{transform:translate(-46%,6px) rotate(6deg)}100%{transform:translate(-54%,6px) rotate(-6deg)}}
+
+.adereco{position:absolute;bottom:calc(15% - 12px);transform:translateX(-50%);width:clamp(110px,17vw,170px);z-index:2;pointer-events:none}
+.adereco.frente{z-index:4}
+.adereco.fundo{z-index:1;opacity:.55}
+.adereco svg{display:block;width:100%;height:auto}
+.adereco .braco-cancela{transform-box:fill-box;transform-origin:0% 50%;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.adereco.aberta .braco-cancela{transform:rotate(-78deg)}
+.adereco .lampada{transition:fill .3s}
+.adereco.vermelho .lampada{fill:#ff4d4d}
+.adereco.verde .lampada{fill:#2fd68a}
+
+/* papéis voando */
+.voa{position:absolute;width:22px;height:28px;background:#eef4f6;border:1px solid #9aa8b5;z-index:5;pointer-events:none;animation:voa 1.3s cubic-bezier(.2,.7,.4,1) forwards}
+.voa::before{content:"";position:absolute;left:4px;right:4px;top:6px;height:2px;background:#9aa8b5;box-shadow:0 5px 0 #9aa8b5,0 10px 0 #9aa8b5}
+@keyframes voa{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.0}}
+
+/* corte de cena */
+.corte{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#060e1a;opacity:0;pointer-events:none;transition:opacity .45s}
+.corte.on{opacity:1}
+.corte span{font:700 clamp(1.3rem,3vw,2rem)/1.2 var(--f-maquina);color:var(--humano);text-align:center;padding:0 20px}
+
+/* celular */
+.cel{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:min(300px,82%);z-index:15;background:#05080c;border:3px solid #55677a;border-radius:26px;padding:12px 10px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:sobe .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes sobe{from{opacity:0;transform:translate(-50%,40px) scale(.9)}}
+.cel .notch{width:70px;height:6px;border-radius:3px;background:#1c2531;margin:0 auto 10px}
+.cel .cab{display:flex;align-items:center;gap:9px;padding:8px;background:#0e3b2f;border-radius:12px 12px 0 0}
+.cel .cab i{width:30px;height:30px;border-radius:50%;background:#0b2a2b;border:2px solid var(--maquina);display:grid;place-items:center;font-style:normal;font:700 .8rem/1 var(--f-maquina);color:var(--maquina)}
+.cel .cab b{font:600 .88rem/1.1 var(--f-maquina)}
+.cel .cab small{display:block;font-size:.7rem;color:#9fd9c0}
+.cel .tela{background:#0d1a17;padding:10px 8px;border-radius:0 0 12px 12px;display:grid;gap:8px;min-height:150px;align-content:start}
+.cel .msg{max-width:92%;padding:8px 10px;border-radius:10px;font-size:.86rem;line-height:1.35;background:#1d2b27;animation:balao .3s both}
+.cel .msg.eu{justify-self:end;background:#0f5e45}
+.cel .msg small{display:block;text-align:right;font-size:.66rem;color:#9fb7ad;margin-top:3px}
+.cel .acoes{display:grid;gap:6px;margin-top:2px}
+.cel .acoes button{font:700 .86rem/1.2 var(--f-maquina);background:var(--maquina);color:#04201c;border:0;padding:10px;border-radius:8px;cursor:pointer;animation:chama 1.3s ease-in-out infinite}
+.cel .acoes button.sec{background:transparent;color:var(--nevoa);border:1px solid var(--linha);animation:none}
+.cel .vibra{position:absolute;inset:-3px;border-radius:26px;pointer-events:none}
+
+.palco-acao{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9}
+.chama{font:700 1.05rem/1 var(--f-maquina);color:#2a1503;background:var(--humano);border:0;padding:15px 22px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);animation:chama 1.3s ease-in-out infinite;white-space:nowrap}
+@keyframes chama{50%{transform:scale(1.06)}}
+.pergs{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:var(--chapa);border:1px solid var(--humano);animation:balao .3s both}
+.pergs small{flex-basis:100%;font:600 .78rem/1 var(--f-maquina);color:var(--nevoa)}
+.pergs button{font:600 .88rem/1.2 var(--f-texto);color:var(--papel);background:#0b1118;border:1px solid var(--humano);padding:9px 12px;border-radius:999px;cursor:pointer}
+.pergs button:hover{background:var(--humano);color:#2a1503}
+.pergs button[disabled]{opacity:.35;border-color:var(--linha);cursor:default;background:#0b1118;color:var(--papel)}
+.pergs .segue{border-color:var(--maquina);color:var(--maquina)}
+.teatro-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.teatro-ctrl button{font:600 .88rem/1 var(--f-maquina);color:var(--papel);background:var(--chapa);border:1px solid var(--linha);padding:10px 14px;cursor:pointer}
+.teatro-ctrl button:hover{border-color:var(--maquina)}
+.teatro-ctrl span{font-size:.84rem;color:var(--nevoa)}
+.teatro-perg:empty,.teatro-fim[hidden]{display:none}
+.teatro-fim{display:grid;gap:14px;padding:18px 20px;background:var(--chapa);border:1px solid var(--maquina);animation:balao .35s both}
+.teatro-fim p{font-size:1.06rem;font-weight:500;max-width:70ch}
+.teatro-fim p b{color:var(--maquina);font-family:var(--f-maquina)}
+.teatro-fim .acoes{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:26px 0 34px;color:var(--nevoa);font-size:.85rem;text-align:center}
+@media(max-width:560px){
+  .palco{height:600px}
+  .balao{max-width:90%}
+  .ator .nome{font-size:.62rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ator,.ator.z{transition:none}
+  .ator *,.balao,.emo,.chama,.voa,.cel{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<header class="topo"><div class="wrap"><a href="/"><img src="../zaac-logo.svg" alt="" width="34" height="34">adrianonovais.com.br</a></div></header>
+
+<main>
+  <section class="intro"><div class="wrap">
+    <span class="rotulo">IA para Segurança do Trabalho</span>
+    <h1>Exame vencido não barra mais ninguém na portaria</h1>
+    <p>Uma cena que todo empreiteiro já viveu, e o que muda quando o Zaac cuida dos vencimentos de ASO e NRs da sua equipe.</p>
+  </div></section>
+  <div class="wrap"><div id="teatro"></div></div>
+</main>
+<footer>Personagens e valores fictícios · adrianonovais.com.br</footer>
+
+<script>
+"use strict";
+const WHATSAPP="5517997343205";
+(function(){
+const calmo=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const whats=m=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m);
+const IC_ZAP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>';
+
+/* ---------- robô Zaac (o mesmo do site) ---------- */
+let seq=0;
+function rosto(alvo){
+  const u=++seq;let barras="";for(let i=0;i<9;i++)barras+=`<rect class="led" x="${(150+i*11.6).toFixed(1)}" y="254" width="7" height="32" rx="3"/>`;
+  alvo.innerHTML=`<svg class="rosto" viewBox="0 0 400 440" aria-hidden="true"><defs>
+  <linearGradient id="me${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d4b5c"/><stop offset=".5" stop-color="#1c2531"/><stop offset="1" stop-color="#0c1218"/></linearGradient>
+  <radialGradient id="ol${u}"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#a8fff5"/><stop offset="1" stop-color="#3fe6d4"/></radialGradient>
+  <filter id="br${u}" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  <path d="M70 440C76 392 120 366 168 360H232C280 366 324 392 330 440Z" fill="url(#me${u})"/>
+  <circle class="nucleo" cx="200" cy="408" r="8" fill="#3fe6d4"/>
+  <g class="cabeca"><rect x="172" y="316" width="56" height="48" fill="#121920"/>
+  <line x1="200" y1="72" x2="200" y2="42" stroke="#55677a" stroke-width="4" stroke-linecap="round"/>
+  <circle class="antena-luz" cx="200" cy="32" r="9" fill="#ffab52"/>
+  <rect x="36" y="160" width="30" height="76" rx="12" fill="#1b2430" stroke="#55677a" stroke-width="2"/>
+  <rect x="334" y="160" width="30" height="76" rx="12" fill="#1b2430" stroke="#55677a" stroke-width="2"/>
+  <rect x="62" y="70" width="276" height="252" rx="70" fill="url(#me${u})"/>
+  <rect x="62" y="70" width="276" height="252" rx="70" fill="none" stroke="#3fe6d4" stroke-width="1.5" opacity=".4"/>
+  <rect x="90" y="112" width="220" height="118" rx="48" fill="#04070b" stroke="#55677a" stroke-width="2.5"/>
+  <g class="olhos"><ellipse cx="150" cy="171" rx="25" ry="29" fill="#3fe6d4" opacity=".3" filter="url(#br${u})"/><ellipse cx="250" cy="171" rx="25" ry="29" fill="#3fe6d4" opacity=".3" filter="url(#br${u})"/>
+  <ellipse class="olho" cx="150" cy="171" rx="19" ry="24" fill="url(#ol${u})"/><ellipse class="olho" cx="250" cy="171" rx="19" ry="24" fill="url(#ol${u})"/>
+  <path class="arco" d="M128 182Q150 150 172 182" stroke="#3fe6d4" stroke-width="10" fill="none" stroke-linecap="round"/><path class="arco" d="M228 182Q250 150 272 182" stroke="#3fe6d4" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+  <rect x="138" y="248" width="124" height="44" rx="14" fill="#04070b" stroke="#34414f" stroke-width="2"/>
+  <path class="sorriso" d="M164 262Q200 286 236 262" stroke="#3fe6d4" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g class="barras" fill="#3fe6d4">${barras}</g></g></svg>`;
+  const s=alvo.querySelector("svg");
+  (function pisca(){setTimeout(()=>{s.classList.add("pisca");setTimeout(()=>s.classList.remove("pisca"),140);if(s.isConnected)pisca()},2400+Math.random()*3600)})();
+  return {falar(b){s.classList.toggle("falando",!!b)},humor(h){s.classList.toggle("feliz",h==="feliz")}};
+}
+
+/* ---------- bonecos (capacete, colete, prancheta, celular, bigode) ---------- */
+function boneco(o){
+  o=o||{};const pele=o.pele||"#e8b48c",cam=o.camisa||"#3b82c4",cab=o.cabelo||"#2b1d14",calca=o.calca||"#27313d";
+  return `<svg class="boneco" viewBox="0 0 120 214" aria-hidden="true">
+  <g class="perna pe"><rect x="43" y="138" width="15" height="62" rx="7.5" fill="${calca}"/><rect x="38" y="194" width="25" height="13" rx="6.5" fill="${o.botina?"#5a3a1c":"#05080c"}"/></g>
+  <g class="perna pd"><rect x="62" y="138" width="15" height="62" rx="7.5" fill="${calca}"/><rect x="60" y="194" width="25" height="13" rx="6.5" fill="${o.botina?"#5a3a1c":"#05080c"}"/></g>
+  <g class="braco be"><rect x="24" y="82" width="14" height="56" rx="7" fill="${cam}"/><circle cx="31" cy="140" r="7.5" fill="${pele}"/>
+    ${o.prancheta?'<rect x="14" y="120" width="26" height="32" rx="2" fill="#8a6a46"/><rect x="17" y="125" width="20" height="24" fill="#eef4f6"/><rect x="22" y="118" width="10" height="5" rx="1.5" fill="#55677a"/><path d="M20 131h14M20 136h10M20 141h12" stroke="#9aa8b5" stroke-width="1.5"/>':""}</g>
+  <rect x="33" y="76" width="54" height="76" rx="19" fill="${cam}"/>
+  ${o.colete?'<path d="M36 82h17v64H40a4 4 0 0 1-4-4zM67 82h17v60a4 4 0 0 1-4 4H67z" fill="#ff8a1f"/><rect x="36" y="114" width="17" height="5" fill="#e8eef3"/><rect x="67" y="114" width="17" height="5" fill="#e8eef3"/><rect x="36" y="126" width="17" height="4" fill="#e8eef3"/><rect x="67" y="126" width="17" height="4" fill="#e8eef3"/>':""}
+  ${o.gravata?'<path d="M60 80l-7 9 7 34 7-34z" fill="#ffab52"/>':""}
+  <g class="braco bd"><rect x="82" y="82" width="14" height="56" rx="7" fill="${cam}"/><circle cx="89" cy="140" r="7.5" fill="${pele}"/>
+    <g class="fone"><rect x="82" y="128" width="13" height="23" rx="3" fill="#10161d"/><rect x="84.5" y="131" width="8" height="15" rx="1.5" fill="#3fe6d4" opacity=".75"/></g></g>
+  <rect x="53" y="64" width="14" height="18" fill="${pele}"/>
+  <circle cx="60" cy="44" r="28" fill="${pele}"/>
+  ${o.capacete?"":`<path d="M32 44a28 28 0 0 1 56 0c-4-8-9-12-16-13-5 5-22 7-32 3-4 2-6 6-8 10z" fill="${cab}"/>`}
+  ${o.capacete?`<path d="M30 38a30 30 0 0 1 60 0z" fill="${o.capacete}"/><rect x="25" y="35" width="70" height="7" rx="3.5" fill="${o.capacete}"/><path d="M60 10v26" stroke="rgba(0,0,0,.18)" stroke-width="4"/>`:""}
+  <circle class="olhinho" cx="50" cy="48" r="3.2" fill="#10161d"/><circle class="olhinho" cx="70" cy="48" r="3.2" fill="#10161d"/>
+  ${o.oculos?'<g fill="none" stroke="#10161d" stroke-width="2.2"><circle cx="50" cy="48" r="8"/><circle cx="70" cy="48" r="8"/><path d="M58 48h4"/></g>':""}
+  ${o.bigode?`<path d="M47 56q6-5 13 0q7-5 13 0q-6 4-13 1q-7 3-13-1z" fill="${o.bigode}"/>`:""}
+  <path class="boca-f" d="M51 60q9 7 18 0" stroke="#10161d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path class="boca-t" d="M52 63q8 -5 16 0" stroke="#10161d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</svg>`}
+
+/* ---------- cenário ---------- */
+const ADERECOS={
+  guarita:'<svg viewBox="0 0 200 230"><rect x="20" y="40" width="160" height="190" fill="#e8eef3" stroke="#9aa8b5" stroke-width="3"/><rect x="10" y="26" width="180" height="20" rx="3" fill="#55677a"/><rect x="40" y="70" width="120" height="70" rx="4" fill="#0b1118" stroke="#55677a" stroke-width="3"/><path d="M100 70v70" stroke="#55677a" stroke-width="3"/><rect x="58" y="4" width="84" height="22" rx="3" fill="#ffc61a"/><text x="100" y="20" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="13" fill="#2a1503">PORTARIA</text><circle class="lampada" cx="170" cy="58" r="7" fill="#55677a"/></svg>',
+  cancela:'<svg viewBox="0 0 200 120" overflow="visible"><rect x="6" y="40" width="22" height="80" rx="4" fill="#27313d"/><g class="braco-cancela"><rect x="22" y="44" width="176" height="12" rx="6" fill="#eef4f6"/><g fill="#ff4d4d"><rect x="44" y="44" width="16" height="12"/><rect x="84" y="44" width="16" height="12"/><rect x="124" y="44" width="16" height="12"/><rect x="164" y="44" width="16" height="12"/></g></g></svg>',
+  predio:'<svg viewBox="0 0 220 300"><rect x="30" y="20" width="160" height="280" fill="#1c2b40" stroke="#3d4b5c" stroke-width="3"/><g stroke="#55677a" stroke-width="4"><path d="M30 80h160M30 140h160M30 200h160M30 260h160"/></g><g stroke="#ffc61a" stroke-width="3" opacity=".8"><path d="M20 20v280M200 20v280M20 50l180 30M20 110l180 30M20 170l180 30M20 230l180 30"/></g><rect x="150" y="0" width="6" height="20" fill="#ffc61a"/><path d="M153 4h-70" stroke="#ffc61a" stroke-width="4"/><path d="M90 4v26" stroke="#9aa8b5" stroke-width="2"/></svg>',
+  placa:'<svg viewBox="0 0 200 170"><rect x="92" y="70" width="10" height="100" fill="#55677a"/><rect x="10" y="6" width="180" height="76" rx="4" fill="#0e6e3d" stroke="#e8eef3" stroke-width="3"/><text x="100" y="32" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="15" fill="#fff">OBRA</text><text x="100" y="52" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="600" font-size="11" fill="#fff">ENTRADA SÓ COM</text><text x="100" y="69" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="12" fill="#ffc61a">ASO E NR EM DIA</text></svg>',
+  escritorio:'<svg viewBox="0 0 220 150"><rect x="8" y="80" width="204" height="12" rx="4" fill="#6b5136"/><rect x="18" y="92" width="12" height="58" fill="#4a3826"/><rect x="190" y="92" width="12" height="58" fill="#4a3826"/><g fill="#eef4f6" stroke="#9aa8b5" stroke-width="1.5"><rect x="30" y="56" width="58" height="24" transform="rotate(-6 59 68)"/><rect x="36" y="40" width="58" height="24" transform="rotate(5 65 52)"/><rect x="32" y="22" width="58" height="24" transform="rotate(-10 61 34)"/><rect x="40" y="6" width="54" height="22" transform="rotate(7 67 17)"/><rect x="118" y="50" width="50" height="30" transform="rotate(8 143 65)"/><rect x="126" y="32" width="46" height="26" transform="rotate(-5 149 45)"/></g><rect x="172" y="58" width="26" height="22" rx="3" fill="#3b82c4"/><path d="M198 64q8 2 0 10" stroke="#3b82c4" stroke-width="3" fill="none"/></svg>',
+  mesaLimpa:'<svg viewBox="0 0 220 150"><rect x="8" y="80" width="204" height="12" rx="4" fill="#6b5136"/><rect x="18" y="92" width="12" height="58" fill="#4a3826"/><rect x="190" y="92" width="12" height="58" fill="#4a3826"/><rect x="40" y="70" width="60" height="10" rx="2" fill="#eef4f6" stroke="#9aa8b5"/><rect x="172" y="58" width="26" height="22" rx="3" fill="#3b82c4"/><path d="M198 64q8 2 0 10" stroke="#3b82c4" stroke-width="3" fill="none"/></svg>',
+  quadro:'<svg viewBox="0 0 200 130"><rect x="10" y="6" width="180" height="110" rx="4" fill="#e8eef3" stroke="#9aa8b5" stroke-width="3"/><text x="100" y="30" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="13" fill="#27313d">CONSTRUTORA</text><text x="100" y="48" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="600" font-size="11" fill="#27313d">EMPREITEIRO</text><path d="M30 66h140M30 80h110M30 94h126" stroke="#9aa8b5" stroke-width="3"/></svg>'
+};
+
+/* ---------- teatro ---------- */
+function teatro(raiz,h){
+  raiz.classList.add("teatro");raiz.textContent="";
+  const palco=el("div","palco"),titulo=el("div","palco-titulo"),falas=el("div","falas"),acao=el("div","palco-acao"),corte=el("div","corte");
+  corte.append(el("span"));falas.setAttribute("aria-live","polite");
+  const ctrl=el("div","teatro-ctrl"),bProx=el("button",null,"Pular fala"),bDeNovo=el("button",null,"Ver de novo"),dica=el("span");
+  bProx.type=bDeNovo.type="button";ctrl.append(bProx,bDeNovo,dica);
+  const fim=el("div","teatro-fim"),pg=el("div","teatro-perg");fim.hidden=true;
+  palco.append(titulo,falas,acao,corte);raiz.append(palco,pg,ctrl,fim);
+  let vez=0,pula=null,A={},C={},rz=null;
+  const espera=ms=>new Promise(r=>{const t=setTimeout(()=>{pula=null;r()},calmo?Math.min(ms,1200):ms);pula=()=>{clearTimeout(t);pula=null;r()}});
+  const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+  bProx.onclick=()=>{if(pula)pula()};bDeNovo.onclick=()=>toca();
+
+  function ator(id,def){
+    const d=el("div","ator "+id),e=el("span","emo");d.append(e);
+    if(id==="z"){const r=el("div");d.append(r);rz=rosto(r);const w=el("div","rodas");w.append(el("i"),el("i"));d.append(w);d.append(el("span","nome","Zaac"))}
+    else{d.insertAdjacentHTML("beforeend",boneco(def));d.append(el("span","nome",def.nome))}
+    const x={d,e,id,nome:id==="z"?"Zaac":def.nome,lado:-30};poe(x,-30);palco.append(d);return x;
+  }
+  function poe(x,pos){x.d.style.transition="none";x.d.style.left=pos+"%";x.pos=pos;void x.d.offsetWidth;x.d.style.transition=""}
+  function ajusta(){const f=falas.children;if(!f.length)return;const sobra=(f[f.length-1].getBoundingClientRect().bottom-f[0].getBoundingClientRect().top)-falas.clientHeight;
+    if(sobra>0)palco.style.height=(palco.offsetHeight+sobra+14)+"px"}
+  function emo(x,t,bom){x.e.textContent=t||"";x.e.className="emo"+(bom?" bom":"")+(t==="!!"||t==="#@$%!"?" treme":"");if(t){x.e.style.animation="none";void x.e.offsetWidth;x.e.style.animation=""}}
+  async function anda(ids,xs,ms){ids.forEach((id,i)=>{const x=A[id];x.d.classList.add("andando");x.d.classList.toggle("vira",xs[i]<x.pos);x.d.style.left=xs[i]+"%";x.pos=xs[i]});
+    await espera(ms||1300);ids.forEach(id=>A[id].d.classList.remove("andando","vira"))}
+  function balao(id,txt,fone){
+    [...falas.querySelectorAll(".balao,.v-linhas")].forEach(b=>b.classList.add("velho"));
+    const bs=falas.querySelectorAll(".balao,.v-linhas");if(bs.length>=2)bs[0].remove();
+    const x=A[id],lado=id==="z"?"meio":(x.pos<50?"esq":"dir");
+    const b=el("div","balao "+lado+(id==="z"?" z":"")+(fone?" fone":""));b.append(el("small",null,x.nome+(fone?" · no telefone":"")),document.createTextNode(txt));falas.append(b);ajusta();
+    x.d.classList.remove("fala");void x.d.offsetWidth;x.d.classList.add("fala");
+    if(id==="z"&&rz){rz.falar(true);setTimeout(()=>rz.falar(false),900)}
+  }
+  function cenario(lista,classe){
+    palco.querySelectorAll(".adereco,.voa,.cel").forEach(x=>x.remove());C={};palco.className="palco"+(classe?" "+classe:"");
+    (lista||[]).forEach(c=>{const d=el("div","adereco"+(c.frente?" frente":"")+(c.fundo?" fundo":""));d.style.left=c.x+"%";if(c.larg)d.style.width=c.larg;if(c.y)d.style.bottom="calc(15% + "+c.y+")";if(c.id)C[c.id]=d;d.innerHTML=ADERECOS[c.tipo];palco.append(d)});
+  }
+  function papeis(x){const r=palco.getBoundingClientRect();for(let i=0;i<14;i++){const p=el("div","voa");p.style.left=(x-6+Math.random()*12)+"%";p.style.bottom="calc(15% + 70px)";
+    p.style.setProperty("--dx",(Math.random()*260-130)+"px");p.style.setProperty("--dy",(-60-Math.random()*(r.height*.45))+"px");p.style.setProperty("--r",(Math.random()*720-360)+"deg");
+    p.style.animationDelay=(i*.07)+"s";palco.append(p);setTimeout(()=>p.remove(),2600)}}
+  function celular(c,my){
+    return new Promise(res=>{
+      const k=el("div","cel");k.append(el("div","notch"));const cab=el("div","cab"),av=el("i",null,"Z"),t=el("div");t.append(el("b",null,c.de));t.append(el("small",null,c.sub||"online"));cab.append(av,t);
+      const tela=el("div","tela");k.append(cab,tela);palco.append(k);
+      const msg=(txt,eu)=>{const m=el("div","msg"+(eu?" eu":""));m.textContent=txt;const s=el("small",null,c.hora||"08:00");m.append(s);tela.append(m);return m};
+      (async()=>{
+        for(const m of c.msgs){await pausa(m.ms||500);if(my!==vez)return;msg(m.t,m.eu)}
+        if(!c.botoes){await espera(c.fica||2600);k.remove();res();return}
+        const ac=el("div","acoes");c.botoes.forEach((b,i)=>{const bt=el("button",i?"sec":null,b);bt.type="button";bt.onclick=async()=>{ac.remove();msg(c.resposta||b,true);dica.textContent="";await espera(c.depois||2200);k.remove();res()};ac.append(bt)});
+        tela.append(ac);dica.textContent="Sua vez: toque no botão do celular.";
+      })();
+    });
+  }
+  async function passo(p,my){
+    if(p.corte){const s=corte.querySelector("span");s.textContent=p.corte;corte.classList.add("on");await pausa(calmo?100:600);
+      falas.textContent="";Object.values(A).forEach(x=>{x.d.className="ator "+x.id;emo(x,"");poe(x,-30)});
+      cenario(p.cenario,p.classe);titulo.textContent=p.titulo||titulo.textContent;
+      for(const id in (p.poe||{}))poe(A[id],p.poe[id]);
+      await espera(p.ms||1800);corte.classList.remove("on");await pausa(450)}
+    else if(p.entra){await anda([].concat(p.entra),[].concat(p.x),p.ms)}
+    else if(p.sai){const ids=[].concat(p.sai);ids.forEach(id=>emo(A[id],""));await anda(ids,ids.map(()=>p.para??-30),p.ms)}
+    else if(p.diz){const x=A[p.diz];if(p.emo!==undefined)emo(x,p.emo,p.bom);
+      ["tenso","telefone","muque","cata"].forEach(k=>{if(p[k]!==undefined)x.d.classList.toggle(k,p[k])});
+      if(p.pula){x.d.classList.remove("pula");void x.d.offsetWidth;x.d.classList.add("pula")}
+      if(p.diz==="z"&&rz)rz.humor(p.feliz?"feliz":"");
+      balao(p.diz,p.t,p.fone);await espera(1100+p.t.length*42)}
+    else if(p.quem){const x=A[p.quem];if(p.emo!==undefined)emo(x,p.emo,p.bom);
+      ["tenso","telefone","muque","cata"].forEach(k=>{if(p[k]!==undefined)x.d.classList.toggle(k,p[k])});
+      if(p.pula){x.d.classList.remove("pula");void x.d.offsetWidth;x.d.classList.add("pula")}
+      await espera(p.ms||700)}
+    else if(p.papeis!==undefined){papeis(p.papeis);await espera(p.ms||900)}
+    else if(p.cancela){const c=C.cancela,g=C.guarita;if(p.cancela==="abre"){c.classList.add("aberta");g.classList.remove("vermelho");g.classList.add("verde")}else{g.classList.remove("verde");g.classList.add("vermelho")}await espera(p.ms||700)}
+    else if(p.celular){await celular(p.celular,my)}
+    else if(p.esc){falas.querySelectorAll(".balao,.v-linhas").forEach(b=>b.classList.add("velho"));
+      const b=el("button","chama",p.esc);b.type="button";acao.append(b);dica.textContent="Sua vez: clique no botão amarelo.";
+      await new Promise(r=>{b.onclick=r});if(my!==vez)return;acao.textContent="";dica.textContent=""}
+    else if(p.painel){falas.textContent="";const g=el("div","v-linhas"+(p.painel.ruim?" ruim":""));const c=el("div","pcab");c.append(el("span",null,p.painel.cab));if(p.painel.nota)c.append(el("small",null,p.painel.nota));g.append(c);
+      p.painel.linhas.forEach((r,i)=>{const d=el("div",r[2]||"");d.style.setProperty("--d",(.25+i*.45)+"s");d.append(el("span",null,r[0]),el("b",null,r[1]));g.append(d)});
+      falas.append(g);ajusta();if(rz&&!p.painel.ruim){rz.falar(true);setTimeout(()=>rz.falar(false),p.painel.linhas.length*450)}
+      await espera(1800+p.painel.linhas.length*800)}
+    else if(p.perg){const w=el("div","pergs");w.append(el("small",null,p.titulo||"Agora pergunte você ao Zaac:"));let n=0,ocupado=false,fecha;
+      const pronto=new Promise(r=>{fecha=r});
+      p.perg.forEach(q=>{const b=el("button",null,q[0]);b.type="button";b.onclick=async()=>{if(ocupado)return;ocupado=true;b.disabled=true;n++;
+        balao(p.quem,q[0]);await espera(900);if(my!==vez)return;if(rz)rz.humor("feliz");balao("z",q[1]);await espera(600);ocupado=false;if(n===p.perg.length)segue.textContent="Ver a conclusão"};w.append(b)});
+      const segue=el("button","segue","Pular perguntas");segue.type="button";segue.onclick=()=>fecha();w.append(segue);pg.append(w);
+      dica.textContent="Sua vez: escolha uma pergunta.";await pronto;if(my!==vez)return;pg.textContent="";dica.textContent=""}
+    else if(p.ms){await espera(p.ms)}
+  }
+  async function toca(){
+    const my=++vez;if(pula)pula();
+    palco.querySelectorAll(".ator,.adereco,.voa,.cel").forEach(x=>x.remove());palco.style.height="";falas.textContent="";acao.textContent="";pg.textContent="";fim.hidden=true;dica.textContent="";corte.classList.remove("on");
+    titulo.textContent=h.titulo;cenario(h.cenario,h.classe);
+    A={};for(const id in h.elenco)A[id]=ator(id,h.elenco[id]);A.z=ator("z");
+    for(const id in (h.inicio||{}))poe(A[id],h.inicio[id]);
+    await pausa(350);
+    for(const p of h.passos){if(my!==vez)return;await passo(p,my)}
+    if(my!==vez)return;
+    fim.textContent="";const t=el("p");t.innerHTML=h.fim;fim.append(t);const ac=el("div","acoes");
+    (h.botoes||[]).forEach(b=>{const a=el("a","bt "+(b.msg?"bt-w":"bt-l"));if(b.msg){a.innerHTML=IC_ZAP;a.append(el("span",null,b.txt));a.href=whats(b.msg);a.target="_blank";a.rel="noopener"}else{a.textContent=b.txt;a.href=b.href}ac.append(a)});
+    fim.append(ac);fim.hidden=false;
+  }
+  titulo.textContent=h.titulo;
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();toca()}},{threshold:.35});io.observe(palco)}else toca();
+}
+
+/* ===== a cena ===== */
+const OBRA=[{tipo:"predio",x:20,fundo:1,larg:"clamp(150px,24vw,230px)"},{tipo:"placa",x:57,larg:"clamp(90px,12vw,130px)"},{tipo:"guarita",x:86,id:"guarita"},{tipo:"cancela",x:72,id:"cancela",frente:1,larg:"clamp(90px,14vw,140px)"}];
+const ESCRITORIO=[{tipo:"quadro",x:90,y:"40px",larg:"clamp(80px,11vw,120px)"},{tipo:"escritorio",x:73,larg:"clamp(150px,22vw,220px)"}];
+const ESCRITORIO_ARRUMADO=[{tipo:"quadro",x:90,y:"40px",larg:"clamp(80px,11vw,120px)"},{tipo:"mesaLimpa",x:73,larg:"clamp(150px,22vw,220px)"}];
+teatro(document.getElementById("teatro"),{
+  titulo:"Cena 1 · Segunda-feira, 6h58, portaria da obra",classe:"obra",cenario:OBRA,
+  elenco:{
+    enc:{nome:"Encarregado",camisa:"#3b5f8a",capacete:"#ffffff",colete:1,botina:1,bigode:"#2b1d14"},
+    ric:{nome:"Ricardo",camisa:"#c4573b",capacete:"#ffc61a",colete:1,botina:1,pele:"#c98e66"},
+    pau:{nome:"Paulo",camisa:"#4d7a52",capacete:"#ffc61a",colete:1,botina:1,pele:"#f0c39c"},
+    por:{nome:"Porteiro",camisa:"#27313d",cabelo:"#8f98a3",oculos:1,prancheta:1},
+    emp:{nome:"Empreiteiro",camisa:"#56606e",cabelo:"#3a2414",bigode:"#3a2414",pele:"#d9a27a"}
+  },
+  inicio:{por:82},
+  passos:[
+    {quem:"por",emo:"",ms:300},
+    {cancela:"fecha",ms:200},
+    {entra:["pau","ric","enc"],x:[14,26,40],ms:1600},
+    {diz:"enc",t:"Bom dia! Equipe do Sr. Osvaldo: eu, o Ricardo e o Paulo.",bom:1},
+    {diz:"por",t:"Bom dia. Deixa eu conferir os documentos...",emo:"..."},
+    {quem:"por",emo:"...",ms:1300},
+    {diz:"por",t:"Paulo: liberado. Encarregado: liberado. Ricardo...",emo:""},
+    {diz:"por",t:"O exame do Ricardo venceu. Sem ASO em dia, não entra.",emo:"!"},
+    {diz:"ric",t:"Como assim? Eu tô ótimo! Olha esse muque!",emo:"!",muque:true,pula:1},
+    {diz:"por",t:"O muque está em dia. O exame não.",emo:""},
+    {quem:"ric",muque:false,tenso:true,emo:"...",ms:900},
+    {diz:"enc",t:"Calma, calma. Vou ligar para o chefe.",telefone:true,emo:"📞"},
+    {corte:"Enquanto isso, no escritório do empreiteiro...",titulo:"Cena 2 · O escritório",cenario:ESCRITORIO,classe:"",poe:{emp:62},ms:1600},
+    {quem:"emp",telefone:true,emo:"📞",ms:600},
+    {diz:"enc",t:"Chefe, barraram o Ricardo na portaria. Disseram que o exame dele venceu.",fone:1,emo:""},
+    {diz:"emp",t:"VENCIDO?! Impossível! Eu cuido disso tudo aqui... em algum lugar.",emo:"!!",tenso:true},
+    {quem:"emp",telefone:false,cata:true,emo:"#@$%!",ms:200},
+    {papeis:73,ms:1000},
+    {diz:"emp",t:"Nota da betoneira... boleto da caçamba... receita do bolo da minha sogra...",emo:"?"},
+    {papeis:73,ms:900},
+    {quem:"emp",cata:false,emo:"...",ms:900},
+    {diz:"emp",t:"Achei o ASO do Ricardo. Venceu semana passada. É... está vencido mesmo.",emo:"",tenso:true},
+    {painel:{ruim:1,cab:"O que custou a manhã de hoje",nota:"valores fictícios",linhas:[["Diária do Ricardo parado","R$ 180"],["Ida e volta à toa","R$ 40"],["Equipe desfalcada na frente de serviço","1 dia de atraso"],["Construtora anotou a ocorrência","1 advertência","ruim"]]}},
+    {diz:"emp",t:"E na semana que vem vence o de quem? Eu nem sei...",emo:"?"},
+    {esc:"Chamar o Zaac"},
+    {corte:"E se fosse assim... 15 dias antes de vencer",titulo:"Cena 3 · 15 dias antes",cenario:ESCRITORIO_ARRUMADO,classe:"",poe:{emp:62},ms:2000},
+    {quem:"emp",emo:"☕",bom:1,ms:900},
+    {quem:"emp",emo:"📳",ms:700},
+    {celular:{de:"Zaac · Pasta SST",sub:"robô da sua empresa",hora:"07:30",msgs:[
+      {t:"Bom dia, Sr. Osvaldo! ⚠️ O ASO do Ricardo Souza vence em 15 dias (dia 18)."},
+      {t:"Sem ele em dia, a obra não libera a entrada. Quer que eu avise o encarregado para agendar o exame?",ms:900}],
+      botoes:["Sim, encaminhar ao encarregado","Depois eu vejo"],resposta:"Sim, encaminha para ele 👍"}},
+    {entra:"z",x:24,ms:1000},
+    {diz:"z",t:"Encaminhado! Mandei para o encarregado o nome, a data limite e a clínica.",feliz:1},
+    {diz:"emp",t:"Já? Nem achei o papel e você já resolveu.",emo:"!",bom:1,tenso:false,pula:1},
+    {diz:"z",t:"Nem precisa de papel. Eu guardo a foto de cada exame e certificado, e fico de olho na validade.",feliz:1},
+    {corte:"Dia 18, 6h58, portaria da obra",titulo:"Cena 4 · De volta à portaria",cenario:OBRA,classe:"obra",poe:{por:82},ms:1800},
+    {cancela:"fecha",ms:200},
+    {entra:["pau","ric","enc"],x:[14,26,40],ms:1600},
+    {diz:"por",t:"Ricardo: ASO renovado. Paulo: NR-35 em dia. Pode entrar, pessoal!",emo:"✓",bom:1},
+    {cancela:"abre",ms:900},
+    {diz:"ric",t:"Falei que o muque estava em dia! Agora o exame também.",emo:"💪",bom:1,muque:true,pula:1},
+    {quem:"ric",muque:false,ms:300},
+    {sai:["pau","ric","enc"],para:130,ms:2200},
+    {entra:"z",x:40,ms:1000},
+    {painel:{cab:"Pasta SST da equipe",nota:"exemplo",linhas:[["Ricardo · ASO","renovado ✓","ok"],["Paulo · NR-35","em dia","ok"],["Encarregado · NR-18","em dia","ok"],["José · ASO","vence em 30 dias","alerta"],["Próximo aviso no WhatsApp","15 dias antes","ok"]]}},
+    {perg:[
+      ["Como os documentos chegam até você?","Você ou o encarregado manda a foto do ASO ou do certificado pelo WhatsApp. Eu leio a validade e guardo na pasta do funcionário."],
+      ["E os certificados de NR?","Controlo ASO e as NRs que a obra pedir: NR-35, NR-18, NR-6 e outras. Cada uma com a sua validade."],
+      ["E se a construtora pedir a pasta?","Mando a pasta da equipe organizada na hora, com tudo em dia."],
+      ["E se faltar o treinamento?","Aviso antes de vencer e já indico onde fazer o treinamento ou a reciclagem."]
+    ],quem:"emp",titulo:"Agora o empreiteiro é você. Pergunte ao Zaac:"}
+  ],
+  fim:"<b>Onde entra o lucro:</b> nenhum funcionário barrado na portaria, nenhuma diária perdida e nenhuma advertência da construtora por documento vencido. O Zaac avisa 15 dias antes, no seu WhatsApp, e você só encaminha.",
+  botoes:[{txt:"Quero a pasta SST em dia",msg:"Olá, Adriano! Vi a cena da portaria (Pasta SST em dia) e quero saber mais."},{txt:"Voltar ao site",href:"/"}]
+});
+})();
+</script>
+</body>
+</html>
