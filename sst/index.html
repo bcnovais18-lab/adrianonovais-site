@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script>/* dentro da página inicial (aba das cenas): só o palco, sem cabeçalho */if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
 <style>
 :root{
   --tinta:#0b1f3a;--chapa:#10294b;--chapa-2:#16355f;--linha:#28497a;--papel:#f1f5fb;--nevoa:#a9bad3;
@@ -182,6 +183,7 @@ main{padding-bottom:60px}
 .teatro-fim p{font-size:1.06rem;font-weight:500;max-width:70ch}
 .teatro-fim p b{color:var(--maquina);font-family:var(--f-maquina)}
 .teatro-fim .acoes{display:flex;flex-wrap:wrap;gap:10px}
+.embed body{background:transparent}.embed .faixa,.embed header.topo,.embed .intro,.embed footer{display:none}.embed main{padding:0}.embed .wrap{width:100%;padding:0}
 footer{padding:26px 0 34px;color:var(--nevoa);font-size:.85rem;text-align:center}
 @media(max-width:560px){
   .palco{height:600px}
@@ -380,10 +382,13 @@ function teatro(raiz,h){
     for(const p of h.passos){if(my!==vez)return;await passo(p,my)}
     if(my!==vez)return;
     fim.textContent="";const t=el("p");t.innerHTML=h.fim;fim.append(t);const ac=el("div","acoes");
-    (h.botoes||[]).forEach(b=>{const a=el("a","bt "+(b.msg?"bt-w":"bt-l"));if(b.msg){a.innerHTML=IC_ZAP;a.append(el("span",null,b.txt));a.href=whats(b.msg);a.target="_blank";a.rel="noopener"}else{a.textContent=b.txt;a.href=b.href}ac.append(a)});
+    const embed=document.documentElement.classList.contains("embed");
+    (h.botoes||[]).filter(b=>!(embed&&b.href)).forEach(b=>{const a=el("a","bt "+(b.msg?"bt-w":"bt-l"));if(b.msg){a.innerHTML=IC_ZAP;a.append(el("span",null,b.txt));a.href=whats(b.msg);a.target="_blank";a.rel="noopener"}else{a.textContent=b.txt;a.href=b.href}ac.append(a)});
     fim.append(ac);fim.hidden=false;
   }
   titulo.textContent=h.titulo;
+  // na página inicial: avisa a altura para a moldura crescer junto com a cena
+  if(window.parent!==window&&"ResizeObserver" in window)new ResizeObserver(()=>parent.postMessage({sstAltura:document.documentElement.scrollHeight},"*")).observe(document.body);
   if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();toca()}},{threshold:.35});io.observe(palco)}else toca();
 }
 

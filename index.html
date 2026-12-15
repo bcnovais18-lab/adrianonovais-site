@@ -328,6 +328,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .teatro-ctrl button:hover{border-color:var(--maquina)}
 .teatro-ctrl span{font-size:.84rem;color:var(--nevoa)}
 .teatro-fim[hidden],.teatro-perg:empty{display:none}
+.teatro-embed{width:100%;height:700px;border:0;display:block;background:transparent}
+.teatro-embed[hidden],.palco[hidden],.teatro-ctrl[hidden]{display:none}
 .teatro-fim{display:grid;gap:14px;padding:18px 20px;background:var(--chapa);border:1px solid var(--maquina);animation:balao .35s both}
 .teatro-fim p{font-size:1.06rem;font-weight:500;max-width:70ch}
 .teatro-fim p b{color:var(--maquina);font-family:var(--f-maquina)}
@@ -473,7 +475,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="cab">
       <span class="rotulo">Exemplo de caso</span>
       <h2>Veja como funciona na prática</h2>
-      <p class="sub">Três situações comuns em pequenas empresas, e o que acontece quando a IA entra para resolver. Escolha uma cena.</p>
+      <p class="sub">Quatro situações comuns em pequenas empresas, e o que acontece quando a IA entra para resolver. Escolha uma cena.</p>
     </div>
     <div class="caso-moldura"><div id="teatro"></div></div>
   </div>
@@ -725,6 +727,14 @@ function teatro(raiz,hist){
   bProx.type=bDeNovo.type="button";ctrl.append(bProx,bDeNovo,dica);
   const fim=el("div","teatro-fim"),pg=el("div","teatro-perg");fim.hidden=true;
   palco.append(titulo,falas,acao);raiz.append(abas,palco,pg,ctrl,fim);
+  /* aba "embed": a cena mora numa página própria (ex.: /sst, com mais bonecos) e aparece aqui num quadro do mesmo tamanho */
+  let quadro=null;
+  function mostraQuadro(src){
+    if(!quadro){quadro=el("iframe","teatro-embed");quadro.title="Cena animada";quadro.loading="lazy";raiz.insertBefore(quadro,palco);
+      addEventListener("message",e=>{if(quadro&&e.source===quadro.contentWindow&&e.data&&e.data.sstAltura)quadro.style.height=Math.max(560,e.data.sstAltura)+"px"})}
+    if(quadro.getAttribute("src")!==src)quadro.src=src;
+    quadro.hidden=false;palco.hidden=ctrl.hidden=true;
+  }
   let vez=0,pula=null,atual=0,A={},C={},rz=null;
   const espera=ms=>new Promise(r=>{const t=setTimeout(()=>{pula=null;r()},ms);pula=()=>{clearTimeout(t);pula=null;r()}});
   bProx.onclick=()=>{if(pula)pula()};bDeNovo.onclick=()=>toca(atual);
@@ -776,6 +786,8 @@ function teatro(raiz,hist){
   async function toca(k){
     const my=++vez;if(pula)pula();atual=k;const h=hist[k];
     [...abas.children].forEach((b,i)=>b.setAttribute("aria-selected",i===k));
+    if(h.embed){palco.querySelectorAll(".ator,.adereco").forEach(x=>x.remove());pg.textContent="";fim.hidden=true;dica.textContent="";mostraQuadro(h.embed);return}
+    if(quadro){quadro.hidden=true;quadro.src="about:blank";quadro.removeAttribute("src")}palco.hidden=ctrl.hidden=false;
     palco.querySelectorAll(".ator,.adereco").forEach(x=>x.remove());palco.classList.remove("escolha");palco.style.height="";falas.textContent="";acao.textContent="";pg.textContent="";fim.hidden=true;dica.textContent="";
     titulo.textContent=h.titulo;
     C={};palco.style.setProperty("--extra",(h.alto||0)+"px");
@@ -792,7 +804,8 @@ function teatro(raiz,hist){
   }
   /* começa sozinho quando o palco aparece na tela */
   [...abas.children][0].setAttribute("aria-selected","true");titulo.textContent=hist[0].titulo;
-  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();toca(0)}},{threshold:.35});io.observe(palco)}else toca(0);
+  if(hist[0].embed)toca(0); /* a página do quadro começa sozinha quando aparece na tela */
+  else if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();toca(0)}},{threshold:.35});io.observe(palco)}else toca(0);
   return {toca};
 }
 
@@ -850,6 +863,7 @@ if(LINKEDIN)document.getElementById("bt-linkedin").href=LINKEDIN;else document.g
 /* ===== cenas com bonecos (uma seção só) ===== */
 const FIC="valores fictícios";
 Zaac.teatro(document.getElementById("teatro"),[
+ {aba:"Exame vencido na obra",titulo:"Cena · Portaria da obra",embed:"sst/index.html?embed"},
  {aba:"Lucro no Mercado Livre",titulo:"Cena 1 · A reunião do resultado",
   a:{nome:"Funcionário",camisa:"#3b82c4",cabelo:"#2b1d14"},b:{nome:"Chefe",camisa:"#56606e",cabelo:"#8f98a3",gravata:1,oculos:1,pele:"#d9a27a"},
   cenario:[{tipo:"mesa",x:76,frente:1}],inicio:{b:76},
