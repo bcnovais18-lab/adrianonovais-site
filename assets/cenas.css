@@ -1,0 +1,126 @@
+/* Cenas animadas com bonecos (Zaac.teatro). Tudo dentro de .caso-moldura */
+.caso-moldura *{box-sizing:border-box;margin:0;padding:0}
+.caso-moldura .bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;line-height:1.2;text-decoration:none;border:0;cursor:pointer}
+.caso-moldura .bt svg{width:20px;height:20px;flex:none}
+/* ===== KIT ZAAC (cenas com bonecos), só dentro de .caso-moldura ===== */
+.caso-moldura{
+  --tinta:#0b1f3a;--chapa:#10294b;--chapa-2:#16355f;--linha:#28497a;--papel:#f1f5fb;--nevoa:#a9bad3;
+  --humano:#ffc61a;--humano-claro:#ffe08a;--humano-fundo:#0b1f3a;--maquina:#2fd68a;--maquina-fundo:#0b1f3a;
+  --whats:#25d366;--erro:#ff7a7a;--f-maquina:'Texto',system-ui,sans-serif;--f-texto:'Texto',system-ui,sans-serif;
+  color:var(--papel);font-family:var(--f-texto)
+}
+.caso-moldura .bt{font-family:var(--f-maquina);border-radius:0;padding:13px 22px;font-size:.98rem}
+.caso-moldura .bt-w{background:var(--whats);color:#052e14}
+.caso-moldura .bt-l{background:var(--chapa-2);color:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.caso-moldura .palco{background:linear-gradient(180deg,#0c2342 0,#123058 85%,#0a1b33 85%,#0a1b33 100%)!important}
+/* ===== rosto do robô ===== */
+.rosto{display:block;width:100%;height:auto;overflow:visible}
+.rosto .cabeca{animation:flutua 5s ease-in-out infinite}
+.rosto .olhos{transition:transform .2s ease-out}
+.rosto .olho{transform-box:fill-box;transform-origin:center;transition:transform .08s,opacity .15s}
+.rosto.pisca .olho{transform:scaleY(.08)}
+.rosto .arco{opacity:0;transition:opacity .15s}
+.rosto.feliz .olho{opacity:0}.rosto.feliz .arco{opacity:1}
+.rosto .antena-luz{animation:pulsa 1.8s ease-in-out infinite}
+.rosto .nucleo{animation:pulsa 2.4s ease-in-out infinite}
+.rosto .barras{opacity:0;transition:opacity .12s}
+.rosto .sorriso{transition:opacity .12s}
+.rosto.falando .barras{opacity:1}.rosto.falando .sorriso{opacity:0}
+.rosto .led{transform-box:fill-box;transform-origin:center;transform:scaleY(.14);transition:transform .07s linear}
+.rosto.falando.solto .led{animation:led .3s ease-in-out infinite alternate}
+.rosto.falando.solto .led:nth-child(2n){animation-duration:.22s}.rosto.falando.solto .led:nth-child(3n){animation-duration:.4s}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulsa{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes led{from{transform:scaleY(.14)}to{transform:scaleY(1)}}
+
+/* ===== teatro: cenas com bonecos, balões e o Zaac ===== */
+.teatro{display:grid;gap:14px}
+.teatro-abas{display:flex;flex-wrap:wrap;gap:8px}
+.teatro-abas button{font:600 .9rem/1.2 var(--f-maquina);color:var(--nevoa);background:var(--chapa);border:1px solid var(--linha);padding:10px 14px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.teatro-abas button:hover{color:var(--papel);border-color:var(--maquina)}
+.teatro-abas button[aria-selected="true"]{background:var(--maquina);color:#04201c;border-color:var(--maquina)}
+.teatro-abas button:focus-visible,.palco button:focus-visible,.teatro-ctrl button:focus-visible{outline:2px solid var(--papel);outline-offset:3px}
+.palco{position:relative;height:calc(clamp(540px,48vw,600px) + var(--extra,0px));overflow:hidden;transition:height .25s;border:1px solid var(--linha);
+  background:linear-gradient(180deg,#0c1219 0,#111a24 85%,#0a0f15 85%,#0a0f15 100%)}
+.palco::before{content:"";position:absolute;inset:0 0 15% 0;background-image:linear-gradient(rgba(63,230,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(63,230,212,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.palco::after{content:"";position:absolute;left:0;right:0;bottom:15%;height:1px;background:rgba(63,230,212,.35)}
+.palco-titulo{position:absolute;left:14px;top:12px;font:600 .82rem/1 var(--f-maquina);color:var(--nevoa);z-index:1}
+.falas{position:absolute;top:38px;left:14px;right:14px;bottom:calc(15% + clamp(180px,20vw,225px) + var(--extra,0px));display:flex;flex-direction:column;justify-content:flex-end;gap:8px;z-index:5}
+.balao{max-width:min(78%,430px);padding:10px 14px;border-radius:14px;font-weight:500;line-height:1.35;font-size:clamp(.92rem,1.5vw,1.04rem);background:var(--chapa-2);border:1px solid var(--linha);animation:balao .3s cubic-bezier(.2,1.4,.4,1) both}
+.balao small{display:block;font:600 .72rem/1 var(--f-maquina);color:var(--nevoa);margin-bottom:5px}
+.balao.a{align-self:flex-start;border-bottom-left-radius:3px}
+.balao.b{align-self:flex-end;border-bottom-right-radius:3px;background:#1f2835}
+.balao.z{align-self:center;border-color:var(--maquina);background:#0b2a2b}
+.balao.z small{color:var(--maquina)}
+.balao.velho{opacity:.45}
+@keyframes balao{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.falas .v-linhas{align-self:center;width:min(100%,430px);background:#0b1118;border-color:var(--maquina);animation:balao .3s both}
+.falas .v-linhas div{opacity:0;animation:entra .35s both;animation-delay:var(--d,0s)}
+.falas .v-linhas .pcab{font:600 .8rem/1.2 var(--f-maquina);color:var(--maquina);border-bottom:1px solid var(--linha)}
+.falas .v-linhas .pcab small{font:400 .74rem/1.2 var(--f-texto);color:var(--nevoa);text-align:right}
+.palco.escolha .nome{opacity:0}
+.v-nota{font-size:.78rem;color:var(--nevoa);align-self:center}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.v-linhas{display:grid;max-width:460px;background:var(--chapa);border:1px solid var(--linha);padding:6px 16px}
+.v-linhas div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:.95rem;border-bottom:1px dashed var(--linha)}
+.v-linhas div:last-child{border-bottom:0}
+.v-linhas b{font-family:var(--f-maquina);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v-linhas .falso2{color:var(--humano-claro)}
+.v-linhas .ok{color:var(--maquina);font-weight:700}
+.ator{position:absolute;bottom:calc(15% - 14px);width:clamp(84px,9vw,100px);transform:translateX(-50%);transition:left 1.25s linear,transform .9s linear;z-index:3}
+.ator .boneco{display:block;width:100%;height:auto;overflow:visible}
+.ator .nome{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:16px;font:600 .74rem/1 var(--f-maquina);color:var(--nevoa);white-space:nowrap}
+.ator.z{width:clamp(86px,9vw,102px);bottom:calc(15% - 4px);transition:left 1s cubic-bezier(.2,.9,.3,1)}
+.ator.z .rodas{display:flex;justify-content:space-around;margin:-5px 16% 0}
+.ator.z .rodas i{width:16px;height:16px;border-radius:50%;background:#04070b;border:3px solid #55677a}
+.ator.z.andando .rosto{transform:rotate(-5deg)}.ator.z .rosto{transition:transform .3s}
+.ator.z.andando .rodas i{animation:roda .4s linear infinite;border-style:dashed}
+.boneco .perna,.boneco .braco{transform-box:fill-box;transform-origin:50% 6%}
+.ator.andando .pe,.ator.andando .bd{animation:passo .36s ease-in-out infinite alternate}
+.ator.andando .pd,.ator.andando .be{animation:passo .36s ease-in-out infinite alternate-reverse}
+.ator.andando .boneco{animation:quica .36s ease-in-out infinite alternate}
+.ator.fala .boneco{animation:quica .22s ease-in-out 3 alternate}
+.ator.pula .boneco{animation:pula .5s ease-out 2}
+.boneco .boca-t{opacity:0}.ator.tenso .boca-t{opacity:1}.ator.tenso .boca-f{opacity:0}
+.ator.dorme .olhinho{transform-box:fill-box;transform-origin:center;transform:scaleY(.15)}
+@keyframes passo{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes quica{to{transform:translateY(-4px)}}
+@keyframes pula{50%{transform:translateY(-16px)}}
+@keyframes roda{to{transform:rotate(360deg)}}
+.emo{position:absolute;left:50%;bottom:100%;transform:translate(-50%,6px);min-width:30px;height:30px;padding:0 8px;border-radius:15px;display:grid;place-items:center;font:700 1rem/1 var(--f-maquina);background:var(--humano);color:#2a1503;animation:balao .3s cubic-bezier(.2,1.6,.4,1) both;white-space:nowrap}
+.emo:empty{display:none}
+.emo.treme{background:var(--erro);color:#2a0606;animation:treme .12s linear infinite}
+@keyframes treme{0%{transform:translate(-54%,6px) rotate(-6deg)}50%{transform:translate(-46%,6px) rotate(6deg)}100%{transform:translate(-54%,6px) rotate(-6deg)}}
+.adereco[hidden]{display:none}
+.emo.bom{background:var(--maquina);color:#04201c}
+.adereco{position:absolute;bottom:calc(15% - 12px);transform:translateX(-50%);width:clamp(120px,19vw,180px);z-index:2;pointer-events:none}
+.adereco.frente{z-index:4}
+.adereco svg{display:block;width:100%;height:auto}
+.palco-acao{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6}
+.chama{font:700 1.05rem/1 var(--f-maquina);color:#2a1503;background:var(--humano);border:0;padding:15px 22px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);animation:chama 1.3s ease-in-out infinite}
+@keyframes chama{50%{transform:scale(1.06)}}
+.pergs{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:var(--chapa);border:1px solid var(--humano);animation:balao .3s both}
+.pergs small{flex-basis:100%;font:600 .78rem/1 var(--f-maquina);color:var(--nevoa)}
+.pergs button{font:600 .88rem/1.2 var(--f-texto);color:var(--papel);background:#0b1118;border:1px solid var(--humano);padding:9px 12px;border-radius:999px;cursor:pointer}
+.pergs button:hover{background:var(--humano);color:#2a1503}
+.pergs button[disabled]{opacity:.35;border-color:var(--linha);cursor:default;background:#0b1118;color:var(--papel)}
+.pergs .segue{border-color:var(--maquina);color:var(--maquina)}
+.teatro-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.teatro-ctrl button{font:600 .88rem/1 var(--f-maquina);color:var(--papel);background:var(--chapa);border:1px solid var(--linha);padding:10px 14px;cursor:pointer}
+.teatro-ctrl button:hover{border-color:var(--maquina)}
+.teatro-ctrl span{font-size:.84rem;color:var(--nevoa)}
+.teatro-fim[hidden],.teatro-perg:empty{display:none}
+.teatro-embed{width:100%;height:700px;border:0;display:block;background:transparent}
+.teatro-embed[hidden],.palco[hidden],.teatro-ctrl[hidden]{display:none}
+.teatro-fim{display:grid;gap:14px;padding:18px 20px;background:var(--chapa);border:1px solid var(--maquina);animation:balao .35s both}
+.teatro-fim p{font-size:1.06rem;font-weight:500;max-width:70ch}
+.teatro-fim p b{color:var(--maquina);font-family:var(--f-maquina)}
+.teatro-fim .acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+@media(max-width:560px){
+  .palco{height:calc(590px + var(--extra,0px))}
+  .balao{max-width:88%}
+}
+@media(prefers-reduced-motion:reduce){
+  .ator,.ator.z{transition:none}
+  .ator.andando .perna,.ator.andando .braco,.ator.andando .boneco,.ator.fala .boneco,.ator.pula .boneco,.chama,.balao,.emo{animation:none}
+}
